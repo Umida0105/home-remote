@@ -53,6 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => BrandPickerScreen(
           category: category,
           databaseService: widget.databaseService,
+          irService: widget.irService,
           hapticsService: widget.hapticsService,
         ),
       ),

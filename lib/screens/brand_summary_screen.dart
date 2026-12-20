@@ -1,32 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../models/brand_option.dart';
 import '../models/device_category.dart';
+import '../services/haptics_service.dart';
 import '../widgets/device_category_ui.dart';
 
-/// Placeholder until the remote control screens exist.
+/// Shown for a brand that the app has no codes for yet.
 class BrandSummaryScreen extends StatelessWidget {
   const BrandSummaryScreen({
     super.key,
     required this.category,
     required this.brandName,
-    required this.availability,
+    this.hapticsService = const HapticsService(),
   });
 
   final DeviceCategory category;
   final String brandName;
-  final BrandAvailability availability;
+  final HapticsService hapticsService;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final message = switch (availability) {
-      BrandAvailability.available =>
-        'Bu marka destekleniyor. Kumandası yakında burada açılacak.',
-      BrandAvailability.suggested =>
-        'Bu marka için önerilen kodları yakında buradan deneyebileceksiniz.',
-      BrandAvailability.missing => 'Bu marka henüz eklenmedi.',
-    };
     return Scaffold(
       appBar: AppBar(),
       body: SafeArea(
@@ -47,14 +40,17 @@ class BrandSummaryScreen extends StatelessWidget {
                 ),
                 Text(category.label, style: const TextStyle(fontSize: 22)),
                 const SizedBox(height: 24),
-                Text(
-                  message,
+                const Text(
+                  'Bu marka henüz eklenmedi.',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 20, height: 1.4),
+                  style: TextStyle(fontSize: 20, height: 1.4),
                 ),
                 const SizedBox(height: 32),
                 FilledButton(
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: () {
+                    hapticsService.tap();
+                    Navigator.of(context).pop();
+                  },
                   child: const Text('Başka marka seç'),
                 ),
               ],

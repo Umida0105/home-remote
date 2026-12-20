@@ -4,19 +4,23 @@ import '../data/ir_database_service.dart';
 import '../models/brand_option.dart';
 import '../models/device_category.dart';
 import '../services/haptics_service.dart';
+import '../services/ir_service.dart';
 import '../widgets/device_category_ui.dart';
 import 'brand_summary_screen.dart';
+import 'pairing_wizard_screen.dart';
 
 class BrandPickerScreen extends StatefulWidget {
   const BrandPickerScreen({
     super.key,
     required this.category,
     required this.databaseService,
+    this.irService = const IrService(),
     this.hapticsService = const HapticsService(),
   });
 
   final DeviceCategory category;
   final IrDatabaseService databaseService;
+  final IrService irService;
   final HapticsService hapticsService;
 
   @override
@@ -62,11 +66,18 @@ class _BrandPickerScreenState extends State<BrandPickerScreen> {
     widget.hapticsService.tap();
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => BrandSummaryScreen(
-          category: widget.category,
-          brandName: option.brand.name,
-          availability: option.availability,
-        ),
+        builder: (_) => option.availability == BrandAvailability.missing
+            ? BrandSummaryScreen(
+                category: widget.category,
+                brandName: option.brand.name,
+                hapticsService: widget.hapticsService,
+              )
+            : PairingWizardScreen(
+                category: widget.category,
+                brand: option.brand,
+                irService: widget.irService,
+                hapticsService: widget.hapticsService,
+              ),
       ),
     );
   }

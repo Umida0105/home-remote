@@ -1,11 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:home_remote/core/app_theme.dart';
 import 'package:home_remote/models/device_category.dart';
+import 'package:home_remote/screens/ac_remote_screen.dart';
 import 'package:home_remote/screens/brand_picker_screen.dart';
 import 'package:home_remote/screens/brand_summary_screen.dart';
+import 'package:home_remote/screens/pairing_wizard_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
+import '../support/remote_harness.dart';
 
 void main() {
   Future<void> pump(WidgetTester tester, DeviceCategory category) async {
@@ -97,12 +100,35 @@ void main() {
     expect(tile('Samsung'), findsOneWidget);
   });
 
-  testWidgets('opens the summary and returns to the list', (tester) async {
+  testWidgets('leads from the brand to the test and the remote', (
+    tester,
+  ) async {
     await pump(tester, DeviceCategory.ac);
     await tester.tap(tile('Vestel'));
     await tester.pumpAndSettle();
+    expect(find.byType(PairingWizardScreen), findsOneWidget);
+    await tapKey(tester, 'Çalıştı');
+    expect(find.byType(AcRemoteScreen), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(BrandPickerScreen), findsOneWidget);
+  });
+
+  testWidgets('suggested brands can be tested too', (tester) async {
+    await pump(tester, DeviceCategory.ac);
+    await search(tester, 'arçelik');
+    await tester.tap(tile('Arçelik'));
+    await tester.pumpAndSettle();
+    expect(find.text('Deneme 1 / 2'), findsOneWidget);
+  });
+
+  testWidgets('a brand without codes returns to the list', (tester) async {
+    await pump(tester, DeviceCategory.tv);
+    await search(tester, 'vestel');
+    await tester.tap(tile('Vestel'));
+    await tester.pumpAndSettle();
     expect(find.byType(BrandSummaryScreen), findsOneWidget);
-    expect(find.text('Vestel'), findsOneWidget);
+    expect(find.text('Bu marka henüz eklenmedi.'), findsOneWidget);
     await tester.tap(find.text('Başka marka seç'));
     await tester.pumpAndSettle();
     expect(find.byType(BrandPickerScreen), findsOneWidget);

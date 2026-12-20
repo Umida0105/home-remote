@@ -1,15 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../models/device_category.dart';
 
 extension DeviceCategoryUi on DeviceCategory {
-  String get label => switch (this) {
-    DeviceCategory.tv => 'Televizyon',
-    DeviceCategory.ac => 'Klima',
-    DeviceCategory.audio => 'Ses Sistemi',
-    DeviceCategory.projector => 'Projektör',
-    DeviceCategory.fan => 'Vantilatör',
-    DeviceCategory.led => 'LED Aydınlatma',
+  String label(AppLocalizations l10n) => switch (this) {
+    DeviceCategory.tv => l10n.deviceTv,
+    DeviceCategory.ac => l10n.deviceAc,
+    DeviceCategory.audio => l10n.deviceAudio,
+    DeviceCategory.projector => l10n.deviceProjector,
+    DeviceCategory.fan => l10n.deviceFan,
+    DeviceCategory.led => l10n.deviceLight,
   };
 
   IconData get icon => switch (this) {
@@ -21,17 +22,12 @@ extension DeviceCategoryUi on DeviceCategory {
     DeviceCategory.led => Icons.lightbulb,
   };
 
-  String get searchHint => switch (this) {
-    DeviceCategory.tv =>
-      'Televizyonunuzun markası nedir? Örn: Samsung, LG, Sony...',
-    DeviceCategory.ac => 'Klimanızın markası nedir? Örn: LG, Vestel, Daikin...',
-    DeviceCategory.audio =>
-      'Ses sisteminizin markası nedir? Örn: JBL, Sony, Yamaha...',
-    DeviceCategory.projector =>
-      'Projektörünüzün markası nedir? Örn: Epson, Sony, Canon...',
-    DeviceCategory.fan =>
-      'Vantilatörünüzün markası nedir? Örn: Dyson, Rowenta, Vornado...',
-    DeviceCategory.led =>
-      'Aydınlatmanızın markası nedir? Örn: Livarno, Noma, Arlec...',
+  String searchHint(AppLocalizations l10n) => switch (this) {
+    DeviceCategory.tv => l10n.searchTv('Samsung, LG, Sony'),
+    DeviceCategory.ac => l10n.searchAc('LG, Vestel, Daikin'),
+    DeviceCategory.audio => l10n.searchAudio('JBL, Sony, Yamaha'),
+    DeviceCategory.projector => l10n.searchProjector('Epson, Sony, Canon'),
+    DeviceCategory.fan => l10n.searchFan('Dyson, Rowenta, Vornado'),
+    DeviceCategory.led => l10n.searchLight('Livarno, Noma, Arlec'),
   };
 }

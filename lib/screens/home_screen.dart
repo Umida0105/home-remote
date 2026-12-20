@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/ir_database_service.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/device_category.dart';
 import '../services/haptics_service.dart';
 import '../services/ir_service.dart';
+import '../services/locale_service.dart';
 import '../widgets/device_category_ui.dart';
+import '../widgets/language_picker.dart';
 import 'brand_picker_screen.dart';
 
 const _categories = [
@@ -20,11 +23,13 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
     required this.databaseService,
+    required this.localeService,
     this.irService = const IrService(),
     this.hapticsService = const HapticsService(),
   });
 
   final IrDatabaseService databaseService;
+  final LocaleService localeService;
   final IrService irService;
   final HapticsService hapticsService;
 
@@ -75,19 +80,34 @@ class _HomeScreenState extends State<HomeScreen> {
           slivers: [
             if (!_hasEmitter) const SliverToBoxAdapter(child: _NoEmitterNote()),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 8, 20),
               sliver: SliverToBoxAdapter(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    'Hangi cihazı kullanmak istiyorsunuz?',
-                    style: TextStyle(
-                      color: colors.onSurface,
-                      fontSize: 28,
-                      height: 1.2,
-                      fontWeight: FontWeight.w700,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            AppLocalizations.of(context).homeQuestion,
+                            style: TextStyle(
+                              color: colors.onSurface,
+                              fontSize: 28,
+                              height: 1.2,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    LanguageButton(
+                      localeService: widget.localeService,
+                      haptics: widget.hapticsService,
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -129,7 +149,7 @@ class _NoEmitterNote extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Üzgünüz, bu telefonda kızılötesi yok.',
+              AppLocalizations.of(context).noInfrared,
               style: TextStyle(color: colors.onSurface, fontSize: 16),
             ),
           ),
@@ -160,7 +180,7 @@ class _CategoryCard extends StatelessWidget {
               const SizedBox(height: 8),
               Flexible(
                 child: Text(
-                  category.label,
+                  category.label(AppLocalizations.of(context)),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: colors.onSurface,

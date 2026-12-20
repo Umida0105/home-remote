@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/remote_keys.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/ir_profile.dart';
 import '../models/ir_signal.dart';
 import '../services/haptics_service.dart';
@@ -84,6 +85,7 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     const rockerWidth = 68.0;
     final haptics = widget.hapticsService;
 
@@ -107,7 +109,9 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.brandName} Televizyon')),
+      appBar: AppBar(
+        title: Text(l10n.deviceTitle(widget.brandName, l10n.deviceTv)),
+      ),
       body: RemoteBody(
         children: [
           SizedBox(
@@ -118,7 +122,7 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
               children: [
                 Expanded(
                   child: RemoteButton(
-                    label: 'Güç',
+                    label: l10n.power,
                     icon: Icons.power_settings_new,
                     iconSize: 38,
                     background: powerKeyColor,
@@ -127,7 +131,7 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
                     onPressed: _keys.power.isEmpty ? null : _togglePower,
                   ),
                 ),
-                key('Sessiz', Icons.volume_off, RemoteKey.mute),
+                key(l10n.mute, Icons.volume_off, RemoteKey.mute),
               ],
             ),
           ),
@@ -140,10 +144,16 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
               return SizedBox(
                 height: math.max(ring, 230),
                 child: Row(
+                  // Volume is on the left in every language, as on real remotes.
+                  textDirection: TextDirection.ltr,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    rocker('Ses', RemoteKey.volumeUp, RemoteKey.volumeDown),
+                    rocker(
+                      l10n.volume,
+                      RemoteKey.volumeUp,
+                      RemoteKey.volumeDown,
+                    ),
                     Center(
                       child: DirectionRing(
                         size: ring,
@@ -155,7 +165,11 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
                         onOk: _send(RemoteKey.ok),
                       ),
                     ),
-                    rocker('Kanal', RemoteKey.channelUp, RemoteKey.channelDown),
+                    rocker(
+                      l10n.channel,
+                      RemoteKey.channelUp,
+                      RemoteKey.channelDown,
+                    ),
                   ],
                 ),
               );
@@ -167,16 +181,16 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 10,
               children: [
-                key('Geri', Icons.arrow_back, RemoteKey.back),
-                key('Ana Menü', Icons.home, RemoteKey.home),
-                key('Kaynak', Icons.input, RemoteKey.source),
+                key(l10n.back, Icons.arrow_back, RemoteKey.back),
+                key(l10n.mainMenu, Icons.home, RemoteKey.home),
+                key(l10n.source, Icons.input, RemoteKey.source),
               ],
             ),
           ),
           SizedBox(
             height: 76,
             child: RemoteButton(
-              label: 'Diğer Tuşlar',
+              label: l10n.moreKeys,
               icon: Icons.dialpad,
               fontSize: 20,
               haptics: haptics,
@@ -274,6 +288,8 @@ class _OtherKeys extends StatelessWidget {
               SizedBox(
                 height: 64,
                 child: Row(
+                  // Number keys run from left to right in every language.
+                  textDirection: TextDirection.ltr,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 10,
                   children: [

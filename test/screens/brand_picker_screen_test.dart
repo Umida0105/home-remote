@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:home_remote/core/app_theme.dart';
 import 'package:home_remote/models/device_category.dart';
 import 'package:home_remote/screens/ac_remote_screen.dart';
 import 'package:home_remote/screens/brand_picker_screen.dart';
@@ -12,16 +11,13 @@ import '../support/remote_harness.dart';
 
 void main() {
   Future<void> pump(WidgetTester tester, DeviceCategory category) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: BrandPickerScreen(
-          category: category,
-          databaseService: fileDatabaseService(),
-        ),
+    await pumpScreen(
+      tester,
+      BrandPickerScreen(
+        category: category,
+        databaseService: fileDatabaseService(),
       ),
     );
-    await tester.pumpAndSettle();
   }
 
   Future<void> search(WidgetTester tester, String query) async {
@@ -109,7 +105,7 @@ void main() {
     expect(find.byType(PairingWizardScreen), findsOneWidget);
     await tapKey(tester, 'Çalıştı');
     expect(find.byType(AcRemoteScreen), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.byType(BrandPickerScreen), findsOneWidget);
   });

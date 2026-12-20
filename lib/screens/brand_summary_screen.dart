@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../models/device_category.dart';
 import '../services/haptics_service.dart';
 import '../widgets/device_category_ui.dart';
@@ -19,6 +20,7 @@ class BrandSummaryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(),
@@ -38,12 +40,15 @@ class BrandSummaryScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                Text(category.label, style: const TextStyle(fontSize: 22)),
+                Text(
+                  category.label(l10n),
+                  style: const TextStyle(fontSize: 22),
+                ),
                 const SizedBox(height: 24),
-                const Text(
-                  'Bu marka henüz eklenmedi.',
+                Text(
+                  l10n.brandNotAdded,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 20, height: 1.4),
+                  style: const TextStyle(fontSize: 20, height: 1.4),
                 ),
                 const SizedBox(height: 32),
                 FilledButton(
@@ -51,7 +56,7 @@ class BrandSummaryScreen extends StatelessWidget {
                     hapticsService.tap();
                     Navigator.of(context).pop();
                   },
-                  child: const Text('Başka marka seç'),
+                  child: Text(l10n.chooseOtherBrand),
                 ),
               ],
             ),

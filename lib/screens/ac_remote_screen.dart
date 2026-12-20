@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../models/ac_protocol.dart';
 import '../models/ac_state.dart';
 import '../services/ac_encoder_service.dart';
@@ -65,14 +66,20 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final haptics = widget.hapticsService;
     final protocol = widget.protocol;
     final state = _state;
     final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
 
-    Widget row(double height, List<Widget> children) => SizedBox(
+    Widget row(
+      double height,
+      List<Widget> children, {
+      TextDirection? direction,
+    }) => SizedBox(
       height: height,
       child: Row(
+        textDirection: direction,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12,
         children: [for (final child in children) Expanded(child: child)],
@@ -80,13 +87,16 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.brandName} Klima')),
+      appBar: AppBar(
+        title: Text(l10n.deviceTitle(widget.brandName, l10n.deviceAc)),
+      ),
       body: RemoteBody(
         children: [
           AcDisplay(state: state),
-          row(112, [
+          // Minus is on the left in every language, as on real remotes.
+          row(112, direction: TextDirection.ltr, [
             RemoteButton(
-              label: 'Dereceyi azalt',
+              label: l10n.temperatureDown,
               icon: Icons.remove,
               iconOnly: true,
               iconSize: 60,
@@ -94,7 +104,7 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
               onPressed: _changeTemperature(-1),
             ),
             RemoteButton(
-              label: 'Aç / Kapat',
+              label: l10n.powerToggle,
               icon: Icons.power_settings_new,
               iconSize: 48,
               background: powerKeyColor,
@@ -103,7 +113,7 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
               onPressed: () => _change(state.copyWith(power: !state.power)),
             ),
             RemoteButton(
-              label: 'Dereceyi artır',
+              label: l10n.temperatureUp,
               icon: Icons.add,
               iconOnly: true,
               iconSize: 60,
@@ -113,8 +123,8 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
           ]),
           row(50 + 68 * scale, [
             RemoteButton(
-              label: 'Yukarı/Aşağı Üfleme',
-              value: state.swingVertical ? 'Açık' : 'Kapalı',
+              label: l10n.swingVertical,
+              value: state.swingVertical ? l10n.stateOn : l10n.stateOff,
               icon: Icons.swap_vert,
               haptics: haptics,
               onPressed: protocol.swingVertical
@@ -124,8 +134,8 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
                   : null,
             ),
             RemoteButton(
-              label: 'Sağ/Sol Üfleme',
-              value: state.swingHorizontal ? 'Açık' : 'Kapalı',
+              label: l10n.swingHorizontal,
+              value: state.swingHorizontal ? l10n.stateOn : l10n.stateOff,
               icon: Icons.swap_horiz,
               haptics: haptics,
               onPressed: protocol.swingHorizontal
@@ -137,8 +147,8 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
           ]),
           row(50 + 48 * scale, [
             RemoteButton(
-              label: 'Mod',
-              value: state.mode.label,
+              label: l10n.mode,
+              value: state.mode.label(l10n),
               icon: state.mode.icon,
               haptics: haptics,
               onPressed: () => _change(
@@ -146,8 +156,8 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
               ),
             ),
             RemoteButton(
-              label: 'Fan Hızı',
-              value: state.fanSpeed.label,
+              label: l10n.fanSpeed,
+              value: state.fanSpeed.label(l10n),
               icon: Icons.air,
               haptics: haptics,
               onPressed: () => _change(

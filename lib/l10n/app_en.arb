@@ -1,0 +1,443 @@
+{
+  "@@locale": "en",
+  "languageName": "English",
+  "@languageName": {
+    "description": "The name of this language, written in the language itself."
+  },
+  "appTitle": "Home Remote",
+  "homeQuestion": "Which device do you want to use?",
+  "noInfrared": "Sorry, this phone has no infrared.",
+  "language": "Language",
+  "phoneLanguage": "Same as the phone",
+  "@phoneLanguage": {
+    "description": "Choice in the language list that follows the phone."
+  },
+  "deviceTv": "TV",
+  "deviceAc": "Air Conditioner",
+  "deviceAudio": "Sound System",
+  "deviceProjector": "Projector",
+  "deviceFan": "Fan",
+  "deviceLight": "LED Lights",
+  "searchTv": "What brand is your TV? E.g. {brands}...",
+  "@searchTv": {
+    "placeholders": {
+      "brands": {
+        "type": "String"
+      }
+    }
+  },
+  "searchAc": "What brand is your air conditioner? E.g. {brands}...",
+  "@searchAc": {
+    "placeholders": {
+      "brands": {
+        "type": "String"
+      }
+    }
+  },
+  "searchAudio": "What brand is your sound system? E.g. {brands}...",
+  "@searchAudio": {
+    "placeholders": {
+      "brands": {
+        "type": "String"
+      }
+    }
+  },
+  "searchProjector": "What brand is your projector? E.g. {brands}...",
+  "@searchProjector": {
+    "placeholders": {
+      "brands": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFan": "What brand is your fan? E.g. {brands}...",
+  "@searchFan": {
+    "placeholders": {
+      "brands": {
+        "type": "String"
+      }
+    }
+  },
+  "searchLight": "What brand are your lights? E.g. {brands}...",
+  "@searchLight": {
+    "placeholders": {
+      "brands": {
+        "type": "String"
+      }
+    }
+  },
+  "clearText": "Clear text",
+  "popularBrands": "Popular brands",
+  "otherBrands": "Other brands",
+  "suggestedBrands": "Brands you can try",
+  "upcomingBrands": "Brands coming soon",
+  "trySuggested": "Try the suggested codes",
+  "notAddedYet": "Not added yet",
+  "brandNotFound": "We could not find this brand. Check the brand name written on the device and type it again.",
+  "brandNotAdded": "This brand has not been added yet.",
+  "chooseOtherBrand": "Choose another brand",
+  "pointPhone": "Point the top edge of the phone at the device and press the button.",
+  "testPower": "Test On / Off",
+  "testKey": "Test the “{key}” button",
+  "@testKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "sendFailed": "The phone could not send the command. It may not have infrared.",
+  "attempt": "Try {current} of {total}",
+  "@attempt": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "didItWork": "Did it work?",
+  "itWorked": "It worked",
+  "itDidNotWork": "It did not work, try the next one",
+  "nothingLeft": "There is nothing left to try for this brand.",
+  "nothingLeftHint": "You can move a little closer to the device and start again, or choose another brand.",
+  "startAgain": "Start again",
+  "stateOn": "On",
+  "@stateOn": {
+    "description": "The device is on."
+  },
+  "stateOff": "Off",
+  "@stateOff": {
+    "description": "The device is off."
+  },
+  "temperatureDown": "Lower the temperature",
+  "temperatureUp": "Raise the temperature",
+  "swingVertical": "Up/Down Airflow",
+  "swingHorizontal": "Left/Right Airflow",
+  "mode": "Mode",
+  "fanSpeed": "Fan Speed",
+  "modeCool": "Cooling",
+  "modeHeat": "Heating",
+  "modeDry": "Drying",
+  "@modeDry": {
+    "description": "Air conditioner mode that removes moisture."
+  },
+  "modeClean": "Cleaning",
+  "fanOnly": "Fan Only",
+  "fan": "Fan",
+  "auto": "Auto",
+  "low": "Low",
+  "medium": "Medium",
+  "high": "High",
+  "power": "Power",
+  "@power": {
+    "description": "Short label of the red power key."
+  },
+  "mute": "Mute",
+  "volume": "Volume",
+  "channel": "Channel",
+  "source": "Source",
+  "moreKeys": "More Buttons",
+  "up": "Up",
+  "down": "Down",
+  "left": "Left",
+  "right": "Right",
+  "powerToggle": "On / Off",
+  "turnOn": "On",
+  "@turnOn": {
+    "description": "Action: switch on."
+  },
+  "turnOff": "Off",
+  "@turnOff": {
+    "description": "Action: switch off."
+  },
+  "holdOff": "Hold to Turn Off",
+  "lowEnergy": "Low Energy",
+  "energySaving": "Energy Saving",
+  "powerLight": "Power Light",
+  "ok": "OK",
+  "select": "Select",
+  "back": "Back",
+  "returnBack": "Return",
+  "exit": "Exit",
+  "home": "Home",
+  "mainMenu": "Main Menu",
+  "topMenu": "Top Menu",
+  "menu": "Menu",
+  "quickMenu": "Quick Menu",
+  "apps": "Apps",
+  "discMenu": "Disc Menu",
+  "info": "Info",
+  "settingsMenu": "Settings Menu",
+  "options": "Options",
+  "tools": "Tools",
+  "settings": "Settings",
+  "setup": "Setup",
+  "account": "Account",
+  "help": "Help",
+  "displayInfo": "Screen Info",
+  "cancel": "Cancel",
+  "clear": "Clear",
+  "reset": "Reset",
+  "pointer": "Pointer",
+  "internet": "Internet",
+  "media": "Media",
+  "mediaPlayer": "Media Player",
+  "voiceCommand": "Voice Command",
+  "microphone": "Microphone",
+  "assistant": "Assistant",
+  "favorites": "Favorites",
+  "update": "Update",
+  "manualBook": "User Guide",
+  "content": "Content",
+  "change": "Change",
+  "test": "Test",
+  "pairRemote": "Pair Remote",
+  "hidePicture": "Hide Picture",
+  "sound": "Sound",
+  "bass": "Bass",
+  "deepBass": "Deep Bass",
+  "treble": "Treble",
+  "midSound": "Midrange",
+  "centerSpeaker": "Center Speaker",
+  "leftSpeaker": "Left Speaker",
+  "rightSpeaker": "Right Speaker",
+  "balance": "Balance",
+  "@balance": {
+    "description": "Loudness of the left against the right speaker."
+  },
+  "surround": "Surround Sound",
+  "level": "Level",
+  "dialogue": "Dialogue",
+  "speech": "Speech",
+  "stereo": "Stereo",
+  "audioTrack": "Audio Choice",
+  "soundSetting": "Sound Setting",
+  "flatSound": "Flat Sound",
+  "strongSound": "Punchy Sound",
+  "deepSound": "Deep Sound",
+  "music": "Music",
+  "movie": "Movie",
+  "game": "Game",
+  "night": "Night",
+  "news": "News",
+  "sport": "Sports",
+  "standard": "Standard",
+  "custom": "Custom",
+  "effect": "Effect",
+  "speaker": "Speaker",
+  "save": "Save",
+  "recall": "Recall",
+  "@recall": {
+    "description": "Loads a setting that was saved before."
+  },
+  "channelList": "Channel List",
+  "previousChannel": "Previous Channel",
+  "lastWatched": "Last Watched",
+  "guide": "TV Guide",
+  "satellite": "Satellite",
+  "radio": "Radio",
+  "radioBand": "Radio Band",
+  "radioSearch": "Radio Tuning",
+  "search": "Search",
+  "scan": "Scan",
+  "station": "Station",
+  "preset": "Saved Channel",
+  "presets": "Saved",
+  "edit": "Edit",
+  "tape": "Tape",
+  "turntable": "Record Player",
+  "lineIn": "Line In",
+  "optical": "Optical",
+  "memoryCard": "Memory Card",
+  "pairBluetooth": "Pair Bluetooth",
+  "pair": "Pair",
+  "screenMirror": "Screen Mirroring",
+  "play": "Play",
+  "pause": "Pause",
+  "stop": "Stop",
+  "next": "Next",
+  "previous": "Previous",
+  "nextChapter": "Next Chapter",
+  "previousChapter": "Previous Chapter",
+  "fastForward": "Fast Forward",
+  "rewind": "Rewind",
+  "replay": "Replay",
+  "record": "Record",
+  "stopRecording": "Stop Recording",
+  "repeat": "Repeat",
+  "shuffle": "Shuffle",
+  "eject": "Eject Disc",
+  "disc": "Disc",
+  "@disc": {
+    "description": "CD or DVD."
+  },
+  "album": "Album",
+  "folder": "Folder",
+  "title": "Title",
+  "program": "Program",
+  "picture": "Picture",
+  "pictureMode": "Picture Mode",
+  "screenOff": "Screen Off",
+  "brightness": "Brightness",
+  "contrast": "Contrast",
+  "color": "Color",
+  "hue": "Color Tone",
+  "sharpness": "Sharpness",
+  "screenShape": "Screen Shape",
+  "screen": "Screen",
+  "smallScreen": "Small Screen",
+  "swapScreens": "Swap Screens",
+  "freeze": "Freeze Picture",
+  "hold": "Hold",
+  "@hold": {
+    "description": "Key that keeps the current page or setting."
+  },
+  "flipPicture": "Flip Picture",
+  "focus": "Focus",
+  "zoom": "Zoom",
+  "digitalZoom": "Digital Zoom",
+  "movePicture": "Move Picture",
+  "position": "Position",
+  "tiltFix": "Straighten Picture",
+  "testPicture": "Test Picture",
+  "autoSetup": "Auto Setup",
+  "profile": "Profile",
+  "subtitles": "Subtitles",
+  "teletext": "Teletext",
+  "dot": "Dot",
+  "red": "Red",
+  "green": "Green",
+  "yellow": "Yellow",
+  "blue": "Blue",
+  "white": "White",
+  "orange": "Orange",
+  "purple": "Purple",
+  "violet": "Violet",
+  "pink": "Pink",
+  "darkPink": "Dark Pink",
+  "indigo": "Indigo",
+  "navy": "Navy Blue",
+  "iceBlue": "Ice Blue",
+  "aqua": "Aqua",
+  "teal": "Teal",
+  "turquoise": "Turquoise",
+  "amber": "Amber",
+  "lightRed": "Light Red",
+  "lightGreen": "Light Green",
+  "lightOrange": "Light Orange",
+  "darkGreen": "Dark Green",
+  "darkOrange": "Dark Orange",
+  "rainbow": "Rainbow",
+  "light": "Light",
+  "warmLight": "Warm Light",
+  "coolLight": "Cool Light",
+  "naturalLight": "Natural Light",
+  "ambientLight": "Ambient Light",
+  "dim": "Dim",
+  "displayBrightness": "Screen Brightness",
+  "lightBrightness": "Light Brightness",
+  "blackout": "Blackout",
+  "slowChange": "Slow Change",
+  "all": "All",
+  "mixedChange": "Mixed Change",
+  "smoothChange": "Smooth Change",
+  "fastChange": "Fast Change",
+  "mixedFastChange": "Mixed Fast Change",
+  "flash": "Flash",
+  "threeColorFlash": "Three Color Flash",
+  "fadingFlash": "Fading Flash",
+  "fastFlash": "Fast Flash",
+  "twinkle": "Twinkle",
+  "candle": "Candle Light",
+  "wave": "Wave",
+  "cozy": "Cozy",
+  "fresh": "Fresh",
+  "romantic": "Romantic",
+  "rotate": "Rotate",
+  "sensitivity": "Sensitivity",
+  "percent": "Percent",
+  "increase": "Increase",
+  "decrease": "Decrease",
+  "speed": "Speed",
+  "topSpeed": "Top Speed",
+  "lamp": "Lamp",
+  "memory": "Memory",
+  "memorize": "Store in Memory",
+  "nightLight": "Night Light",
+  "nebula": "Nebula",
+  "@nebula": {
+    "description": "Star projector effect."
+  },
+  "star": "Star",
+  "manual": "Manual",
+  "temperature": "Temperature",
+  "timer": "Timer",
+  "minutes": "{count} min",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hours": "{count} h",
+  "@hours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clock": "Clock",
+  "sleep": "Sleep",
+  "@sleep": {
+    "description": "Sleep mode of a fan, lamp or air conditioner."
+  },
+  "airDirection": "Air Direction",
+  "middle": "Middle",
+  "@middle": {
+    "description": "Air blown straight ahead, between up and down."
+  },
+  "oscillation": "Side to Side",
+  "softWind": "Gentle Breeze",
+  "eco": "Eco",
+  "turbo": "Turbo",
+  "strong": "Strong",
+  "comfort": "Comfort",
+  "quiet": "Quiet",
+  "moldProtection": "Mold Protection",
+  "germCleaning": "Germ Cleaning",
+  "displayLight": "Screen Light",
+  "waterDrain": "Drain Water",
+  "lock": "Lock",
+  "@lock": {
+    "description": "Key that fixes the current setting."
+  },
+  "deviceTitle": "{brand} {device}",
+  "@deviceTitle": {
+    "description": "Title of a remote, such as Samsung TV.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      },
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "nameAndValue": "{name}: {value}",
+  "@nameAndValue": {
+    "description": "A part of the device and its setting or action, such as Fan: High.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

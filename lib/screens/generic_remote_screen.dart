@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../models/ir_profile.dart';
 import '../services/haptics_service.dart';
 import '../services/signal_sender.dart';
@@ -24,9 +25,12 @@ class GenericRemoteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final signals = profile.signals;
     return Scaffold(
-      appBar: AppBar(title: Text('$brandName ${profile.category.label}')),
+      appBar: AppBar(
+        title: Text(l10n.deviceTitle(brandName, profile.category.label(l10n))),
+      ),
       body: RemoteBody(
         children: [
           SignalGrid(

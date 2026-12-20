@@ -1,6 +1,8 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:home_remote/core/key_labels.dart';
 import 'package:home_remote/core/remote_keys.dart';
+import 'package:home_remote/l10n/generated/app_localizations.dart';
 import 'package:home_remote/models/device_category.dart';
 import 'package:home_remote/models/ir_profile.dart';
 import 'package:home_remote/models/ir_signal.dart';
@@ -63,15 +65,32 @@ void main() {
       'Sleep_off': 'Uyku Kapat',
       'Cool_16_Fan1': 'Soğutma 16°C Fan 1',
       'Temp_heat_30c': 'Isıtma 30°C',
+      'Cool_16_auto': 'Soğutma 16°C Fan Otomatik',
       'Input_aux': 'AUX',
       'CD_Play': 'CD Oynat',
       'Disney_Plus': 'Disney Plus',
       'HDMI_1': 'HDMI 1',
     };
-    labels.forEach((name, label) => expect(keyLabel(name), label));
+    final l10n = lookupAppLocalizations(const Locale('tr'));
+    labels.forEach((name, label) => expect(keyLabel(l10n, name), label));
+  });
+
+  test('key names are shown in the language of the app', () {
+    final english = lookupAppLocalizations(const Locale('en'));
+    final arabic = lookupAppLocalizations(const Locale('ar'));
+    expect(keyLabel(english, 'Fan_high'), 'Fan: High');
+    expect(keyLabel(english, 'Sleep_off'), 'Sleep: Off');
+    expect(keyLabel(english, 'Vol_up'), 'Volume +');
+    expect(keyLabel(english, 'Timer_15min'), '15 min');
+    expect(keyLabel(arabic, 'Mute'), 'كتم الصوت');
+    expect(keyLabel(arabic, 'Netflix'), 'Netflix');
   });
 
   test('every bundled remote can be tested and has readable keys', () async {
+    final languages = [
+      for (final locale in AppLocalizations.supportedLocales)
+        lookupAppLocalizations(locale),
+    ];
     for (final brand in await fileDatabaseService().loadBrands()) {
       for (final profile in brand.profiles) {
         final keys = RemoteKeyMap(profile);
@@ -80,9 +99,11 @@ void main() {
           expect(keys.power, isNotEmpty, reason: brand.name);
         }
         for (final signal in profile.signals) {
-          final label = keyLabel(signal.name);
-          expect(label, isNotEmpty, reason: signal.name);
-          expect(label, isNot(contains('_')), reason: signal.name);
+          for (final l10n in languages) {
+            final label = keyLabel(l10n, signal.name);
+            expect(label, isNotEmpty, reason: signal.name);
+            expect(label, isNot(contains('_')), reason: signal.name);
+          }
         }
       }
     }

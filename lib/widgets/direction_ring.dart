@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../services/haptics_service.dart';
 import 'remote_button.dart';
 
@@ -31,6 +32,7 @@ class DirectionRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final thickness = size * (1 - _okSize) / 2;
 
@@ -65,16 +67,21 @@ class DirectionRing extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          arrow('Yukarı', Icons.keyboard_arrow_up, Alignment.topCenter, onUp),
+          arrow(l10n.up, Icons.keyboard_arrow_up, Alignment.topCenter, onUp),
           arrow(
-            'Aşağı',
+            l10n.down,
             Icons.keyboard_arrow_down,
             Alignment.bottomCenter,
             onDown,
           ),
-          arrow('Sol', Icons.keyboard_arrow_left, Alignment.centerLeft, onLeft),
           arrow(
-            'Sağ',
+            l10n.left,
+            Icons.keyboard_arrow_left,
+            Alignment.centerLeft,
+            onLeft,
+          ),
+          arrow(
+            l10n.right,
             Icons.keyboard_arrow_right,
             Alignment.centerRight,
             onRight,

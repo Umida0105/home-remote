@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/key_labels.dart';
 import '../core/remote_keys.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/ir_signal.dart';
 import '../services/haptics_service.dart';
 import 'remote_button.dart';
@@ -30,6 +31,7 @@ class SignalGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
     return GridView.builder(
       shrinkWrap: true,
@@ -46,7 +48,7 @@ class SignalGrid extends StatelessWidget {
         final signal = signals[index];
         final power = isPower(signal);
         return RemoteButton(
-          label: keyLabel(signal.name),
+          label: keyLabel(l10n, signal.name),
           icon: power ? Icons.power_settings_new : null,
           background: power ? powerKeyColor : null,
           foreground: power ? Colors.white : null,

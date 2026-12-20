@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:home_remote/l10n/generated/app_localizations.dart';
 import 'package:home_remote/main.dart';
 import 'package:home_remote/models/device_category.dart';
 import 'package:home_remote/screens/brand_picker_screen.dart';
+import 'package:home_remote/services/locale_service.dart';
 import 'package:home_remote/widgets/device_category_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,10 +12,13 @@ import '../support/fakes.dart';
 const _note = 'Üzgünüz, bu telefonda kızılötesi yok.';
 
 void main() {
+  final l10n = lookupAppLocalizations(const Locale('tr'));
+
   Future<void> pump(WidgetTester tester, {bool hasEmitter = true}) async {
     await tester.pumpWidget(
       MainApp(
         databaseService: fileDatabaseService(),
+        localeService: LocaleService()..value = const Locale('tr'),
         irService: FakeIrService(hasEmitter: hasEmitter),
       ),
     );
@@ -32,7 +37,7 @@ void main() {
     usePhone(tester);
     await pump(tester);
     for (final category in DeviceCategory.values) {
-      final card = find.widgetWithText(Card, category.label);
+      final card = find.widgetWithText(Card, category.label(l10n));
       expect(card.hitTestable(), findsOneWidget);
       expect(tester.getSize(card).shortestSide, greaterThan(120));
     }

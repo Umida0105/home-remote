@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../models/ac_state.dart';
 import 'ac_state_ui.dart';
 
@@ -11,17 +12,18 @@ class AcDisplay extends StatelessWidget {
 
   final AcState state;
 
-  String get _description => [
-    state.power ? 'Klima açık' : 'Klima kapalı',
-    '${state.temperature} derece',
-    state.mode.label,
-    'Fan hızı ${state.fanSpeed.label}',
-    if (state.swingVertical) 'Yukarı aşağı üfleme açık',
-    if (state.swingHorizontal) 'Sağa sola üfleme açık',
+  String _description(AppLocalizations l10n) => [
+    '${l10n.deviceAc}: ${state.power ? l10n.stateOn : l10n.stateOff}',
+    '${state.temperature}°C',
+    state.mode.label(l10n),
+    '${l10n.fanSpeed}: ${state.fanSpeed.label(l10n)}',
+    if (state.swingVertical) '${l10n.swingVertical}: ${l10n.stateOn}',
+    if (state.swingHorizontal) '${l10n.swingHorizontal}: ${l10n.stateOn}',
   ].join(', ');
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     const style = TextStyle(
       color: _ink,
       fontSize: 20,
@@ -31,7 +33,7 @@ class AcDisplay extends StatelessWidget {
       container: true,
       liveRegion: true,
       excludeSemantics: true,
-      label: _description,
+      label: _description(l10n),
       child: Container(
         height: 200,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -49,9 +51,14 @@ class AcDisplay extends StatelessWidget {
                 left: [
                   Icon(state.mode.icon, color: _ink, size: 30),
                   const SizedBox(width: 8),
-                  Text(state.mode.label, style: style),
+                  Text(state.mode.label(l10n), style: style),
                 ],
-                right: [Text(state.power ? 'Açık' : 'Kapalı', style: style)],
+                right: [
+                  Text(
+                    state.power ? l10n.stateOn : l10n.stateOff,
+                    style: style,
+                  ),
+                ],
               ),
               Expanded(
                 child: FittedBox(
@@ -73,7 +80,7 @@ class AcDisplay extends StatelessWidget {
                     _FanBars(level: state.fanSpeed.index),
                     const SizedBox(width: 8),
                   ],
-                  Text(state.fanSpeed.label, style: style),
+                  Text(state.fanSpeed.label(l10n), style: style),
                 ],
                 right: [
                   _SwingArrow(Icons.swap_vert, active: state.swingVertical),
@@ -97,19 +104,20 @@ class _Line extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget side(List<Widget> children, Alignment alignment) => Expanded(
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: alignment,
-        child: Row(children: children),
-      ),
-    );
+    Widget side(List<Widget> children, AlignmentDirectional alignment) =>
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: alignment,
+            child: Row(children: children),
+          ),
+        );
     return SizedBox(
       height: 34,
       child: Row(
         children: [
-          side(left, Alignment.centerLeft),
-          side(right, Alignment.centerRight),
+          side(left, AlignmentDirectional.centerStart),
+          side(right, AlignmentDirectional.centerEnd),
         ],
       ),
     );

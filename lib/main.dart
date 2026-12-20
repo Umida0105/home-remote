@@ -2,33 +2,50 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
 import 'data/ir_database_service.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'screens/home_screen.dart';
 import 'services/ir_service.dart';
+import 'services/locale_service.dart';
 
-void main() {
-  runApp(MainApp(databaseService: IrDatabaseService()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final localeService = LocaleService();
+  // Before the first frame, so that the app never opens in another language.
+  await localeService.load();
+  runApp(
+    MainApp(databaseService: IrDatabaseService(), localeService: localeService),
+  );
 }
 
 class MainApp extends StatelessWidget {
   const MainApp({
     super.key,
     required this.databaseService,
+    required this.localeService,
     this.irService = const IrService(),
   });
 
   final IrDatabaseService databaseService;
+  final LocaleService localeService;
   final IrService irService;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Ev Kumandası',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      locale: const Locale('tr'),
-      supportedLocales: const [Locale('tr')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: HomeScreen(databaseService: databaseService, irService: irService),
+    return ValueListenableBuilder(
+      valueListenable: localeService,
+      builder: (_, locale, _) => MaterialApp(
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: HomeScreen(
+          databaseService: databaseService,
+          localeService: localeService,
+          irService: irService,
+        ),
+      ),
     );
   }
 }

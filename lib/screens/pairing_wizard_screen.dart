@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/key_labels.dart';
 import '../core/remote_keys.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/ac_state.dart';
 import '../models/brand.dart';
 import '../models/device_category.dart';
@@ -103,21 +104,24 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
     );
   }
 
-  static String _testLabel(PairingCandidate candidate) {
+  static String _testLabel(AppLocalizations l10n, PairingCandidate candidate) {
     if (candidate case ProfileCandidate(:final profile)) {
       final keys = RemoteKeyMap(profile);
       if (keys.power.isEmpty) {
-        return '“${keyLabel(keys.test.first.name)}” Tuşunu Test Et';
+        return l10n.testKey(keyLabel(l10n, keys.test.first.name));
       }
     }
-    return 'Aç / Kapat Test Et';
+    return l10n.testPower;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('${widget.brand.name} ${widget.category.label}'),
+        title: Text(
+          l10n.deviceTitle(widget.brand.name, widget.category.label(l10n)),
+        ),
       ),
       body: RemoteBody(
         children: _index < _candidates.length
@@ -128,19 +132,20 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
   }
 
   List<Widget> _buildTest(BuildContext context, PairingCandidate candidate) {
+    final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final haptics = widget.hapticsService;
     final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
     return [
-      const Text(
-        'Telefonun üst kenarını cihaza doğru tutun ve tuşa basın.',
+      Text(
+        l10n.pointPhone,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 20, height: 1.35),
+        style: const TextStyle(fontSize: 20, height: 1.35),
       ),
       SizedBox(
         height: 220,
         child: RemoteButton(
-          label: _testLabel(candidate),
+          label: _testLabel(l10n, candidate),
           icon: Icons.power_settings_new,
           iconSize: 88,
           fontSize: 28,
@@ -154,8 +159,7 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
         Semantics(
           liveRegion: true,
           child: Text(
-            'Telefon komutu gönderemedi. Telefonunuzda kızılötesi '
-            'olmayabilir.',
+            l10n.sendFailed,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: colors.error,
@@ -166,22 +170,22 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
         ),
       if (_candidates.length > 1)
         Text(
-          'Deneme ${_index + 1} / ${_candidates.length}',
+          l10n.attempt(_index + 1, _candidates.length),
           textAlign: TextAlign.center,
           style: TextStyle(color: colors.onSurfaceVariant, fontSize: 18),
         ),
       Semantics(
         header: true,
-        child: const Text(
-          'Çalıştı mı?',
+        child: Text(
+          l10n.didItWork,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
         ),
       ),
       SizedBox(
         height: 52 + 28 * scale,
         child: RemoteButton(
-          label: 'Çalıştı',
+          label: l10n.itWorked,
           icon: Icons.check,
           fontSize: 22,
           background: const Color(0xFF1B6E32),
@@ -193,7 +197,7 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
       SizedBox(
         height: 32 + 52 * scale,
         child: RemoteButton(
-          label: 'Çalışmadı, sıradakini dene',
+          label: l10n.itDidNotWork,
           fontSize: 20,
           haptics: haptics,
           onPressed: () => _goTo(_index + 1),
@@ -203,25 +207,25 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
   }
 
   List<Widget> _buildNothingLeft(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     return [
       const SizedBox(height: 16),
       Icon(widget.category.icon, size: 96, color: colors.primary),
-      const Text(
-        'Bu marka için başka deneme kalmadı.',
+      Text(
+        l10n.nothingLeft,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
+        style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
       ),
-      const Text(
-        'Cihaza biraz daha yaklaşıp baştan deneyebilir ya da başka bir marka '
-        'seçebilirsiniz.',
+      Text(
+        l10n.nothingLeftHint,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 20, height: 1.4),
+        style: const TextStyle(fontSize: 20, height: 1.4),
       ),
       SizedBox(
         height: 80,
         child: RemoteButton(
-          label: 'Baştan dene',
+          label: l10n.startAgain,
           fontSize: 22,
           background: colors.primary,
           foreground: colors.onPrimary,
@@ -232,7 +236,7 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
       SizedBox(
         height: 80,
         child: RemoteButton(
-          label: 'Başka marka seç',
+          label: l10n.chooseOtherBrand,
           fontSize: 22,
           haptics: widget.hapticsService,
           onPressed: () => Navigator.of(context).pop(),

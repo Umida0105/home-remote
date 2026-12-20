@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:home_remote/core/app_theme.dart';
 import 'package:home_remote/core/ir_encoder.dart';
+import 'package:home_remote/l10n/generated/app_localizations.dart';
 import 'package:home_remote/models/ir_signal.dart';
 import 'package:home_remote/services/haptics_service.dart';
 import 'package:home_remote/services/ir_service.dart';
@@ -60,10 +61,18 @@ Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {
   ThemeData? theme,
+  Locale locale = const Locale('tr'),
 }) async {
   await tester.pumpWidget(
     // A new key also closes what the previous screen had opened.
-    MaterialApp(key: UniqueKey(), theme: theme ?? AppTheme.light, home: screen),
+    MaterialApp(
+      key: UniqueKey(),
+      theme: theme ?? AppTheme.light,
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      home: screen,
+    ),
   );
   await tester.pumpAndSettle();
 }

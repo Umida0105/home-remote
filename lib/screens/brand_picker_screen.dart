@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/ir_database_service.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/brand_option.dart';
 import '../models/device_category.dart';
 import '../services/haptics_service.dart';
@@ -84,9 +85,10 @@ class _BrandPickerScreenState extends State<BrandPickerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final options = _options;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.category.label)),
+      appBar: AppBar(title: Text(widget.category.label(l10n))),
       body: SafeArea(
         child: Column(
           children: [
@@ -100,7 +102,7 @@ class _BrandPickerScreenState extends State<BrandPickerScreen> {
                 autocorrect: false,
                 style: const TextStyle(fontSize: 20),
                 decoration: InputDecoration(
-                  hintText: widget.category.searchHint,
+                  hintText: widget.category.searchHint(l10n),
                   hintMaxLines: 3,
                   maintainHintSize: false,
                   prefixIcon: const Icon(Icons.search, size: 28),
@@ -110,7 +112,7 @@ class _BrandPickerScreenState extends State<BrandPickerScreen> {
                         ? const SizedBox.shrink()
                         : IconButton(
                             onPressed: _clear,
-                            tooltip: 'Yazıyı sil',
+                            tooltip: l10n.clearText,
                             icon: const Icon(Icons.close, size: 28),
                           ),
                   ),
@@ -149,24 +151,26 @@ class _BrandList extends StatelessWidget {
   final ScrollController controller;
   final ValueChanged<BrandOption> onSelected;
 
-  static String _groupOf(BrandOption option) => switch (option) {
-    (availability: BrandAvailability.available, popular: true, brand: _) =>
-      'Sık aranan markalar',
-    (availability: BrandAvailability.available, popular: false, brand: _) =>
-      'Diğer markalar',
-    (availability: BrandAvailability.suggested, popular: _, brand: _) =>
-      'Deneyebileceğiniz markalar',
-    (availability: BrandAvailability.missing, popular: _, brand: _) =>
-      'Yakında eklenecek markalar',
-  };
+  static String _groupOf(AppLocalizations l10n, BrandOption option) =>
+      switch (option) {
+        (availability: BrandAvailability.available, popular: true, brand: _) =>
+          l10n.popularBrands,
+        (availability: BrandAvailability.available, popular: false, brand: _) =>
+          l10n.otherBrands,
+        (availability: BrandAvailability.suggested, popular: _, brand: _) =>
+          l10n.suggestedBrands,
+        (availability: BrandAvailability.missing, popular: _, brand: _) =>
+          l10n.upcomingBrands,
+      };
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final items = <Widget>[];
     String? group;
     for (final option in options) {
-      if (grouped && _groupOf(option) != group) {
-        group = _groupOf(option);
+      if (grouped && _groupOf(l10n, option) != group) {
+        group = _groupOf(l10n, option);
         items.add(_GroupTitle(group));
       }
       items.add(_BrandTile(option: option, onTap: () => onSelected(option)));
@@ -214,10 +218,11 @@ class _BrandTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
     final note = switch (option.availability) {
       BrandAvailability.available => null,
-      BrandAvailability.suggested => 'Önerilen kodları dene',
-      BrandAvailability.missing => 'Henüz eklenmedi',
+      BrandAvailability.suggested => l10n.trySuggested,
+      BrandAvailability.missing => l10n.notAddedYet,
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -258,13 +263,12 @@ class _NoMatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SingleChildScrollView(
-      padding: EdgeInsets.all(24),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
       child: Text(
-        'Bu markayı bulamadık. Cihazın üzerinde yazan marka adını '
-        'kontrol edip tekrar yazın.',
+        AppLocalizations.of(context).brandNotFound,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 20, height: 1.4),
+        style: const TextStyle(fontSize: 20, height: 1.4),
       ),
     );
   }

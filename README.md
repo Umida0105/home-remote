@@ -2,7 +2,15 @@
 
 Telefonun dahili kızılötesi (IR) vericisini kullanan, çevrimdışı ve açık kaynaklı ev kumandası. Flutter ile geliştiriliyor.
 
-**Durum:** Proje iskeleti hazır, uygulama özellikleri henüz yazılmadı.
+**Durum:** Geliştirme aşamasında. Aşağıdaki özellikler çalışır durumda; seçilen kumanda henüz kaydedilmiyor, uygulama her açıldığında marka yeniden seçiliyor.
+
+## Özellikler
+
+- Marka arama: yazım hatalarını tolere eder
+- Deneme sihirbazı: markanın kodlarını tek tek deneyip çalışan kumandayı açar
+- Klima, televizyon ve diğer cihazlar için ayrı kumanda ekranları
+- 20 dil: ilk açılışta telefonun dilini kullanır, ana ekrandan değiştirilebilir; Arapça ve Farsça sağdan sola gösterilir
+- Açık ve koyu tema, büyük yazı ve ekran okuyucu desteği
 
 ## Kapsam
 
@@ -26,8 +34,11 @@ Araç, garaj kapısı, güvenlik alarmı ve kilit sistemleri kapsam dışıdır;
 ```sh
 flutter pub get
 flutter analyze
+flutter test
 flutter run
 ```
+
+Metinler `lib/l10n/` klasöründeki ARB dosyalarındadır; şablon `app_en.arb` dosyasıdır. Yeni bir metin 20 dilin hepsine eklenmelidir, testler eksikleri bildirir. Dart kodu `flutter pub get` ile üretilir ve repoya dahil değildir. Çeviri düzeltmeleri memnuniyetle karşılanır.
 
 `references/` klasörü repoya dahil değildir. IR verileriyle çalışmak için:
 

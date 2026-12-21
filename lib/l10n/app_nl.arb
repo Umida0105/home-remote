@@ -296,5 +296,11 @@
   "waterDrain": "Water afvoeren",
   "lock": "Vastzetten",
   "deviceTitle": "{brand} {device}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "Mijn opgeslagen afstandsbedieningen",
+  "rename": "Naam wijzigen",
+  "delete": "Verwijderen",
+  "deleteRemoteQuestion": "“{name}” verwijderen?",
+  "remoteName": "Naam van de afstandsbediening",
+  "remoteUnavailable": "Deze afstandsbediening is niet meer beschikbaar. Stel haar opnieuw in."
 }

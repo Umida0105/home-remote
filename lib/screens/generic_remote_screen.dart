@@ -15,10 +15,14 @@ class GenericRemoteScreen extends StatelessWidget {
     required this.brandName,
     required this.profile,
     required this.sender,
+    this.title,
     this.hapticsService = const HapticsService(),
   });
 
   final String brandName;
+
+  /// The name of a saved remote.
+  final String? title;
   final IrProfile profile;
   final SignalSender sender;
   final HapticsService hapticsService;
@@ -29,7 +33,9 @@ class GenericRemoteScreen extends StatelessWidget {
     final signals = profile.signals;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.deviceTitle(brandName, profile.category.label(l10n))),
+        title: Text(
+          title ?? l10n.deviceTitle(brandName, profile.category.label(l10n)),
+        ),
       ),
       body: RemoteBody(
         children: [

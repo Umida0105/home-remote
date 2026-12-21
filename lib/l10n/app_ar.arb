@@ -296,5 +296,11 @@
   "waterDrain": "تصريف الماء",
   "lock": "تثبيت",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "أجهزة التحكم المحفوظة",
+  "rename": "إعادة التسمية",
+  "delete": "حذف",
+  "deleteRemoteQuestion": "هل تريد حذف “{name}”؟",
+  "remoteName": "اسم جهاز التحكم",
+  "remoteUnavailable": "لم يعد جهاز التحكم هذا متاحًا. يرجى إعداده من جديد."
 }

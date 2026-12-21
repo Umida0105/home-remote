@@ -10,6 +10,7 @@ import 'package:home_remote/screens/generic_remote_screen.dart';
 import 'package:home_remote/screens/pairing_wizard_screen.dart';
 import 'package:home_remote/screens/tv_remote_screen.dart';
 import 'package:home_remote/services/ac_encoder_service.dart';
+import 'package:home_remote/services/remote_store.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/remote_harness.dart';
@@ -41,6 +42,7 @@ void main() {
     key: UniqueKey(),
     category: category,
     brand: brand,
+    remoteStore: RemoteStore(),
     irService: ir,
     hapticsService: haptics,
   );

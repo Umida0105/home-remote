@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:home_remote/l10n/generated/app_localizations.dart';
 import 'package:home_remote/main.dart';
 import 'package:home_remote/services/locale_service.dart';
+import 'package:home_remote/services/remote_store.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
@@ -19,6 +20,7 @@ void main() {
       MainApp(
         databaseService: fileDatabaseService(),
         localeService: localeService,
+        remoteStore: RemoteStore(),
         irService: const FakeIrService(hasEmitter: true),
       ),
     );

@@ -4,6 +4,7 @@ import 'package:home_remote/main.dart';
 import 'package:home_remote/models/device_category.dart';
 import 'package:home_remote/screens/brand_picker_screen.dart';
 import 'package:home_remote/services/locale_service.dart';
+import 'package:home_remote/services/remote_store.dart';
 import 'package:home_remote/widgets/device_category_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,6 +20,7 @@ void main() {
       MainApp(
         databaseService: fileDatabaseService(),
         localeService: LocaleService()..value = const Locale('tr'),
+        remoteStore: RemoteStore(),
         irService: FakeIrService(hasEmitter: hasEmitter),
       ),
     );

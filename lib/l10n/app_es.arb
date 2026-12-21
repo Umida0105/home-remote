@@ -296,5 +296,11 @@
   "waterDrain": "Vaciar agua",
   "lock": "Fijar",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "Mis mandos guardados",
+  "rename": "Cambiar nombre",
+  "delete": "Eliminar",
+  "deleteRemoteQuestion": "¿Eliminar “{name}”?",
+  "remoteName": "Nombre del mando",
+  "remoteUnavailable": "Este mando ya no está disponible. Vuelva a configurarlo."
 }

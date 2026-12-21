@@ -296,5 +296,11 @@
   "waterDrain": "Wasser ablassen",
   "lock": "Feststellen",
   "deviceTitle": "{brand} {device}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "Meine gespeicherten Fernbedienungen",
+  "rename": "Umbenennen",
+  "delete": "Löschen",
+  "deleteRemoteQuestion": "„{name}“ löschen?",
+  "remoteName": "Name der Fernbedienung",
+  "remoteUnavailable": "Diese Fernbedienung ist nicht mehr verfügbar. Bitte richten Sie sie neu ein."
 }

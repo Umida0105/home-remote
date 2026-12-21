@@ -16,6 +16,15 @@ class AcState {
     this.swingHorizontal = false,
   }) : temperature = temperature.clamp(minTemperature, maxTemperature);
 
+  factory AcState.fromJson(Map<String, dynamic> json) => AcState(
+    power: json['power'] as bool,
+    mode: AcMode.values.byName(json['mode'] as String),
+    temperature: json['temperature'] as int,
+    fanSpeed: AcFanSpeed.values.byName(json['fan'] as String),
+    swingVertical: json['swingVertical'] as bool,
+    swingHorizontal: json['swingHorizontal'] as bool,
+  );
+
   static const minTemperature = 16;
   static const maxTemperature = 30;
 
@@ -29,6 +38,15 @@ class AcState {
 
   /// Left and right.
   final bool swingHorizontal;
+
+  Map<String, dynamic> toJson() => {
+    'power': power,
+    'mode': mode.name,
+    'temperature': temperature,
+    'fan': fanSpeed.name,
+    'swingVertical': swingVertical,
+    'swingHorizontal': swingHorizontal,
+  };
 
   AcState copyWith({
     bool? power,

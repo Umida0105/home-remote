@@ -296,5 +296,11 @@
   "waterDrain": "Vider l’eau",
   "lock": "Verrouiller",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name} : {value}"
+  "nameAndValue": "{name} : {value}",
+  "savedRemotes": "Mes télécommandes enregistrées",
+  "rename": "Renommer",
+  "delete": "Supprimer",
+  "deleteRemoteQuestion": "Supprimer « {name} » ?",
+  "remoteName": "Nom de la télécommande",
+  "remoteUnavailable": "Cette télécommande n’est plus disponible. Veuillez la configurer à nouveau."
 }

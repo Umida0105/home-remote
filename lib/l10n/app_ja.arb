@@ -296,5 +296,11 @@
   "waterDrain": "排水",
   "lock": "固定",
   "deviceTitle": "{brand} {device}",
-  "nameAndValue": "{name}：{value}"
+  "nameAndValue": "{name}：{value}",
+  "savedRemotes": "保存したリモコン",
+  "rename": "名前を変更",
+  "delete": "削除",
+  "deleteRemoteQuestion": "「{name}」を削除しますか？",
+  "remoteName": "リモコン名",
+  "remoteUnavailable": "このリモコンは使えなくなりました。もう一度設定してください。"
 }

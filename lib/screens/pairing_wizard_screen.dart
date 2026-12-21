@@ -10,12 +10,11 @@ import '../models/pairing_candidate.dart';
 import '../services/ac_encoder_service.dart';
 import '../services/haptics_service.dart';
 import '../services/ir_service.dart';
+import '../services/remote_store.dart';
 import '../services/signal_sender.dart';
 import '../widgets/device_category_ui.dart';
 import '../widgets/remote_button.dart';
-import 'ac_remote_screen.dart';
-import 'generic_remote_screen.dart';
-import 'tv_remote_screen.dart';
+import 'saved_remote_screen.dart';
 
 /// Tries the codes of a brand one by one until the device reacts.
 class PairingWizardScreen extends StatefulWidget {
@@ -23,12 +22,14 @@ class PairingWizardScreen extends StatefulWidget {
     super.key,
     required this.category,
     required this.brand,
+    required this.remoteStore,
     this.irService = const IrService(),
     this.hapticsService = const HapticsService(),
   });
 
   final DeviceCategory category;
   final Brand brand;
+  final RemoteStore remoteStore;
   final IrService irService;
   final HapticsService hapticsService;
 
@@ -72,34 +73,25 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
     _lastAcState = null;
   });
 
+  /// Saves the remote that worked and opens it.
   void _openRemote(PairingCandidate candidate) {
-    final brandName = widget.brand.name;
-    final haptics = widget.hapticsService;
+    final store = widget.remoteStore;
+    final remote = store.add(
+      category: widget.category,
+      brandName: widget.brand.name,
+      candidate: candidate,
+      acState: _lastAcState,
+    );
+    store.keepSender(remote.id, _sender);
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => switch (candidate) {
-          AcCandidate(:final protocol) => AcRemoteScreen(
-            brandName: brandName,
-            protocol: protocol,
-            sender: _sender,
-            lastSent: _lastAcState,
-            hapticsService: haptics,
-          ),
-          ProfileCandidate(:final profile)
-              when profile.category == DeviceCategory.tv =>
-            TvRemoteScreen(
-              brandName: brandName,
-              profile: profile,
-              sender: _sender,
-              hapticsService: haptics,
-            ),
-          ProfileCandidate(:final profile) => GenericRemoteScreen(
-            brandName: brandName,
-            profile: profile,
-            sender: _sender,
-            hapticsService: haptics,
-          ),
-        },
+        builder: (_) => SavedRemoteScreen(
+          remote: remote,
+          candidate: candidate,
+          store: store,
+          sender: _sender,
+          hapticsService: widget.hapticsService,
+        ),
       ),
     );
   }

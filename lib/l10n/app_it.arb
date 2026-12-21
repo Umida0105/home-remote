@@ -296,5 +296,11 @@
   "waterDrain": "Scarica acqua",
   "lock": "Blocca",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "I miei telecomandi salvati",
+  "rename": "Rinomina",
+  "delete": "Elimina",
+  "deleteRemoteQuestion": "Eliminare “{name}”?",
+  "remoteName": "Nome del telecomando",
+  "remoteUnavailable": "Questo telecomando non è più disponibile. Configurarlo di nuovo."
 }

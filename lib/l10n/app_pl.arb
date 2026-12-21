@@ -296,5 +296,11 @@
   "waterDrain": "Odprowadź wodę",
   "lock": "Zablokuj",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "Moje zapisane piloty",
+  "rename": "Zmień nazwę",
+  "delete": "Usuń",
+  "deleteRemoteQuestion": "Usunąć „{name}”?",
+  "remoteName": "Nazwa pilota",
+  "remoteUnavailable": "Ten pilot nie jest już dostępny. Skonfiguruj go ponownie."
 }

@@ -296,5 +296,11 @@
   "waterDrain": "पानी निकालें",
   "lock": "लॉक",
   "deviceTitle": "{brand} {device}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "मेरे सहेजे गए रिमोट",
+  "rename": "नाम बदलें",
+  "delete": "हटाएँ",
+  "deleteRemoteQuestion": "“{name}” को हटाएँ?",
+  "remoteName": "रिमोट का नाम",
+  "remoteUnavailable": "यह रिमोट अब उपलब्ध नहीं है। कृपया इसे फिर से सेट करें।"
 }

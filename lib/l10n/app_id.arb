@@ -296,5 +296,11 @@
   "waterDrain": "Buang Air",
   "lock": "Kunci",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "Remote Tersimpan Saya",
+  "rename": "Ganti nama",
+  "delete": "Hapus",
+  "deleteRemoteQuestion": "Hapus “{name}”?",
+  "remoteName": "Nama remote",
+  "remoteUnavailable": "Remote ini sudah tidak tersedia. Silakan atur lagi."
 }

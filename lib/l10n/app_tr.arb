@@ -296,5 +296,11 @@
   "waterDrain": "Su Boşaltma",
   "lock": "Sabitle",
   "deviceTitle": "{brand} {device}",
-  "nameAndValue": "{name} {value}"
+  "nameAndValue": "{name} {value}",
+  "savedRemotes": "Kayıtlı Kumandalarım",
+  "rename": "Yeniden Adlandır",
+  "delete": "Sil",
+  "deleteRemoteQuestion": "“{name}” silinsin mi?",
+  "remoteName": "Kumanda adı",
+  "remoteUnavailable": "Bu kumanda artık kullanılamıyor. Lütfen yeniden kurun."
 }

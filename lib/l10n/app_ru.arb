@@ -296,5 +296,11 @@
   "waterDrain": "Слить воду",
   "lock": "Закрепить",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "Мои сохранённые пульты",
+  "rename": "Переименовать",
+  "delete": "Удалить",
+  "deleteRemoteQuestion": "Удалить «{name}»?",
+  "remoteName": "Название пульта",
+  "remoteUnavailable": "Этот пульт больше недоступен. Настройте его заново."
 }

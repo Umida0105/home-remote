@@ -296,5 +296,11 @@
   "waterDrain": "ระบายน้ำ",
   "lock": "ล็อก",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "รีโมทที่บันทึกไว้",
+  "rename": "เปลี่ยนชื่อ",
+  "delete": "ลบ",
+  "deleteRemoteQuestion": "ลบ “{name}” หรือไม่",
+  "remoteName": "ชื่อรีโมท",
+  "remoteUnavailable": "รีโมทนี้ใช้ไม่ได้แล้ว โปรดตั้งค่าใหม่"
 }

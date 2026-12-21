@@ -18,10 +18,14 @@ class TvRemoteScreen extends StatefulWidget {
     required this.brandName,
     required this.profile,
     required this.sender,
+    this.title,
     this.hapticsService = const HapticsService(),
   });
 
   final String brandName;
+
+  /// The name of a saved remote.
+  final String? title;
   final IrProfile profile;
   final SignalSender sender;
   final HapticsService hapticsService;
@@ -110,7 +114,9 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.deviceTitle(widget.brandName, l10n.deviceTv)),
+        title: Text(
+          widget.title ?? l10n.deviceTitle(widget.brandName, l10n.deviceTv),
+        ),
       ),
       body: RemoteBody(
         children: [

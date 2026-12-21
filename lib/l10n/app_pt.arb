@@ -296,5 +296,11 @@
   "waterDrain": "Drenar água",
   "lock": "Fixar",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "Meus controles salvos",
+  "rename": "Renomear",
+  "delete": "Excluir",
+  "deleteRemoteQuestion": "Excluir “{name}”?",
+  "remoteName": "Nome do controle",
+  "remoteUnavailable": "Este controle não está mais disponível. Configure-o novamente."
 }

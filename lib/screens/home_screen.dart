@@ -3,12 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import '../data/ir_database_service.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../models/device_category.dart';
+import '../models/saved_remote.dart';
 import '../services/haptics_service.dart';
 import '../services/ir_service.dart';
 import '../services/locale_service.dart';
+import '../services/remote_store.dart';
 import '../widgets/device_category_ui.dart';
 import '../widgets/language_picker.dart';
+import '../widgets/saved_remote_tile.dart';
 import 'brand_picker_screen.dart';
+import 'saved_remote_screen.dart';
 
 const _categories = [
   DeviceCategory.tv,
@@ -24,12 +28,14 @@ class HomeScreen extends StatefulWidget {
     super.key,
     required this.databaseService,
     required this.localeService,
+    required this.remoteStore,
     this.irService = const IrService(),
     this.hapticsService = const HapticsService(),
   });
 
   final IrDatabaseService databaseService;
   final LocaleService localeService;
+  final RemoteStore remoteStore;
   final IrService irService;
   final HapticsService hapticsService;
 
@@ -39,6 +45,9 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   var _hasEmitter = true;
+
+  /// True while a saved remote is being read, so that it only opens once.
+  var _opening = false;
 
   @override
   void initState() {
@@ -58,6 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => BrandPickerScreen(
           category: category,
           databaseService: widget.databaseService,
+          remoteStore: widget.remoteStore,
           irService: widget.irService,
           hapticsService: widget.hapticsService,
         ),
@@ -65,9 +75,100 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Future<void> _openRemote(SavedRemote remote) async {
+    if (_opening) return;
+    _opening = true;
+    widget.hapticsService.tap();
+    final candidate = remote.candidateIn(
+      await widget.databaseService.loadBrands(),
+    );
+    _opening = false;
+    if (!mounted) return;
+    if (candidate == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).remoteUnavailable)),
+      );
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SavedRemoteScreen(
+          remote: remote,
+          candidate: candidate,
+          store: widget.remoteStore,
+          sender: widget.remoteStore.senderFor(remote.id, widget.irService),
+          hapticsService: widget.hapticsService,
+        ),
+      ),
+    );
+  }
+
+  Widget _heading(String text) => Semantics(
+    header: true,
+    child: Text(
+      text,
+      style: TextStyle(
+        color: Theme.of(context).colorScheme.onSurface,
+        fontSize: 28,
+        height: 1.2,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
+
+  /// The first heading of the screen, next to the language button.
+  Widget _topBar(String text) => SliverPadding(
+    padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 8, 20),
+    sliver: SliverToBoxAdapter(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: _heading(text),
+            ),
+          ),
+          LanguageButton(
+            localeService: widget.localeService,
+            haptics: widget.hapticsService,
+          ),
+        ],
+      ),
+    ),
+  );
+
+  List<Widget> _savedRemotes(List<SavedRemote> remotes) {
+    final l10n = AppLocalizations.of(context);
+    return [
+      _topBar(l10n.savedRemotes),
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        sliver: SliverList.separated(
+          itemCount: remotes.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 8),
+          itemBuilder: (_, index) {
+            final remote = remotes[index];
+            return SavedRemoteTile(
+              key: ValueKey(remote.id),
+              remote: remote,
+              store: widget.remoteStore,
+              haptics: widget.hapticsService,
+              onTap: () => _openRemote(remote),
+            );
+          },
+        ),
+      ),
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(20, 28, 20, 16),
+        sliver: SliverToBoxAdapter(child: _heading(l10n.homeQuestion)),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final size = MediaQuery.sizeOf(context);
     final textScaler = MediaQuery.textScalerOf(context);
     final columns = textScaler.scale(10) > 13
@@ -79,36 +180,12 @@ class _HomeScreenState extends State<HomeScreen> {
         child: CustomScrollView(
           slivers: [
             if (!_hasEmitter) const SliverToBoxAdapter(child: _NoEmitterNote()),
-            SliverPadding(
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 8, 20),
-              sliver: SliverToBoxAdapter(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 8,
-                  children: [
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            AppLocalizations.of(context).homeQuestion,
-                            style: TextStyle(
-                              color: colors.onSurface,
-                              fontSize: 28,
-                              height: 1.2,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    LanguageButton(
-                      localeService: widget.localeService,
-                      haptics: widget.hapticsService,
-                    ),
-                  ],
-                ),
+            ValueListenableBuilder(
+              valueListenable: widget.remoteStore,
+              builder: (context, remotes, _) => SliverMainAxisGroup(
+                slivers: remotes.isEmpty
+                    ? [_topBar(AppLocalizations.of(context).homeQuestion)]
+                    : _savedRemotes(remotes),
               ),
             ),
             SliverPadding(

@@ -296,5 +296,11 @@
   "waterDrain": "排水",
   "lock": "锁定",
   "deviceTitle": "{brand} {device}",
-  "nameAndValue": "{name}：{value}"
+  "nameAndValue": "{name}：{value}",
+  "savedRemotes": "我保存的遥控器",
+  "rename": "重命名",
+  "delete": "删除",
+  "deleteRemoteQuestion": "要删除“{name}”吗？",
+  "remoteName": "遥控器名称",
+  "remoteUnavailable": "此遥控器已无法使用，请重新设置。"
 }

@@ -296,5 +296,11 @@
   "waterDrain": "Xả nước",
   "lock": "Khóa",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "Điều khiển đã lưu",
+  "rename": "Đổi tên",
+  "delete": "Xóa",
+  "deleteRemoteQuestion": "Xóa “{name}”?",
+  "remoteName": "Tên điều khiển",
+  "remoteUnavailable": "Điều khiển này không còn dùng được. Vui lòng thiết lập lại."
 }

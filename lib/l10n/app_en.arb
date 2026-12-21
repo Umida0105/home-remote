@@ -439,5 +439,18 @@
         "type": "String"
       }
     }
-  }
+  },
+  "savedRemotes": "My Saved Remotes",
+  "rename": "Rename",
+  "delete": "Delete",
+  "deleteRemoteQuestion": "Delete “{name}”?",
+  "@deleteRemoteQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteName": "Remote name",
+  "remoteUnavailable": "This remote is no longer available. Please set it up again."
 }

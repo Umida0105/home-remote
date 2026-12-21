@@ -6,6 +6,7 @@ import '../models/brand_option.dart';
 import '../models/device_category.dart';
 import '../services/haptics_service.dart';
 import '../services/ir_service.dart';
+import '../services/remote_store.dart';
 import '../widgets/device_category_ui.dart';
 import 'brand_summary_screen.dart';
 import 'pairing_wizard_screen.dart';
@@ -15,12 +16,14 @@ class BrandPickerScreen extends StatefulWidget {
     super.key,
     required this.category,
     required this.databaseService,
+    required this.remoteStore,
     this.irService = const IrService(),
     this.hapticsService = const HapticsService(),
   });
 
   final DeviceCategory category;
   final IrDatabaseService databaseService;
+  final RemoteStore remoteStore;
   final IrService irService;
   final HapticsService hapticsService;
 
@@ -76,6 +79,7 @@ class _BrandPickerScreenState extends State<BrandPickerScreen> {
             : PairingWizardScreen(
                 category: widget.category,
                 brand: option.brand,
+                remoteStore: widget.remoteStore,
                 irService: widget.irService,
                 hapticsService: widget.hapticsService,
               ),

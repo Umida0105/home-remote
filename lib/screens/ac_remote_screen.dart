@@ -17,6 +17,9 @@ class AcRemoteScreen extends StatefulWidget {
     required this.protocol,
     required this.sender,
     this.lastSent,
+    this.initialState,
+    this.onChanged,
+    this.title,
     this.encoder = const AcEncoderService(),
     this.hapticsService = const HapticsService(),
   });
@@ -25,8 +28,17 @@ class AcRemoteScreen extends StatefulWidget {
   final AcProtocol protocol;
   final SignalSender sender;
 
-  /// The state that the air conditioner was last set to, if known.
+  /// The last state that was sent with the power on, if known.
   final AcState? lastSent;
+
+  /// What to show at first, [lastSent] by default.
+  final AcState? initialState;
+
+  /// Called after each key press with the shown state and the new [lastSent].
+  final void Function(AcState state, AcState? lastSent)? onChanged;
+
+  /// The name of a saved remote.
+  final String? title;
   final AcEncoderService encoder;
   final HapticsService hapticsService;
 
@@ -35,7 +47,7 @@ class AcRemoteScreen extends StatefulWidget {
 }
 
 class _AcRemoteScreenState extends State<AcRemoteScreen> {
-  late var _state = widget.lastSent ?? AcState();
+  late var _state = widget.initialState ?? widget.lastSent ?? AcState();
 
   /// See [AcEncoderService.encode].
   late var _lastPoweredState = widget.lastSent;
@@ -50,6 +62,7 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
       ),
     );
     if (state.power) _lastPoweredState = state;
+    widget.onChanged?.call(state, _lastPoweredState);
   }
 
   VoidCallback? _changeTemperature(int step) {
@@ -88,7 +101,9 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.deviceTitle(widget.brandName, l10n.deviceAc)),
+        title: Text(
+          widget.title ?? l10n.deviceTitle(widget.brandName, l10n.deviceAc),
+        ),
       ),
       body: RemoteBody(
         children: [

@@ -4,6 +4,7 @@ import 'package:home_remote/screens/ac_remote_screen.dart';
 import 'package:home_remote/screens/brand_picker_screen.dart';
 import 'package:home_remote/screens/brand_summary_screen.dart';
 import 'package:home_remote/screens/pairing_wizard_screen.dart';
+import 'package:home_remote/services/remote_store.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/fakes.dart';
@@ -16,6 +17,7 @@ void main() {
       BrandPickerScreen(
         category: category,
         databaseService: fileDatabaseService(),
+        remoteStore: RemoteStore(),
       ),
     );
   }

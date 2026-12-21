@@ -296,5 +296,11 @@
   "waterDrain": "물 빼기",
   "lock": "고정",
   "deviceTitle": "{brand} {device}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "저장한 리모컨",
+  "rename": "이름 바꾸기",
+  "delete": "삭제",
+  "deleteRemoteQuestion": "“{name}”을(를) 삭제할까요?",
+  "remoteName": "리모컨 이름",
+  "remoteUnavailable": "이 리모컨은 더 이상 사용할 수 없습니다. 다시 설정해 주세요."
 }

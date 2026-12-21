@@ -6,14 +6,21 @@ import 'l10n/generated/app_localizations.dart';
 import 'screens/home_screen.dart';
 import 'services/ir_service.dart';
 import 'services/locale_service.dart';
+import 'services/remote_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final localeService = LocaleService();
-  // Before the first frame, so that the app never opens in another language.
-  await localeService.load();
+  final remoteStore = RemoteStore();
+  // Before the first frame, so that the app never opens in another language or
+  // without the saved remotes.
+  await Future.wait([localeService.load(), remoteStore.load()]);
   runApp(
-    MainApp(databaseService: IrDatabaseService(), localeService: localeService),
+    MainApp(
+      databaseService: IrDatabaseService(),
+      localeService: localeService,
+      remoteStore: remoteStore,
+    ),
   );
 }
 
@@ -22,11 +29,13 @@ class MainApp extends StatelessWidget {
     super.key,
     required this.databaseService,
     required this.localeService,
+    required this.remoteStore,
     this.irService = const IrService(),
   });
 
   final IrDatabaseService databaseService;
   final LocaleService localeService;
+  final RemoteStore remoteStore;
   final IrService irService;
 
   @override
@@ -43,6 +52,7 @@ class MainApp extends StatelessWidget {
         home: HomeScreen(
           databaseService: databaseService,
           localeService: localeService,
+          remoteStore: remoteStore,
           irService: irService,
         ),
       ),

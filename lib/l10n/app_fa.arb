@@ -296,5 +296,11 @@
   "waterDrain": "تخلیهٔ آب",
   "lock": "ثابت کردن",
   "deviceTitle": "{device} {brand}",
-  "nameAndValue": "{name}: {value}"
+  "nameAndValue": "{name}: {value}",
+  "savedRemotes": "کنترل‌های ذخیره‌شدهٔ من",
+  "rename": "تغییر نام",
+  "delete": "حذف",
+  "deleteRemoteQuestion": "«{name}» حذف شود؟",
+  "remoteName": "نام کنترل",
+  "remoteUnavailable": "این کنترل دیگر در دسترس نیست. لطفاً دوباره تنظیمش کنید."
 }

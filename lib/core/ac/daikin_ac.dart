@@ -4,9 +4,10 @@
 // Copyright 2016 sillyfrog
 // Copyright 2017 sillyfrog, crankyoldgit
 // Copyright 2018-2022 crankyoldgit
+// Copyright 2019 pasna
 //
 // Rewritten in Dart in 2026. The original is under LGPL-2.1; this version is
-// distributed under the GPL as section 3 of that licence allows.
+// distributed under GPL-3.0-or-later, as section 3 of that licence allows.
 
 import '../../models/ac_state.dart';
 import 'ac_frame.dart';

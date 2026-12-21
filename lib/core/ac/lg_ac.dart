@@ -6,7 +6,7 @@
 // Copyright 2017-2021 David Conran
 //
 // Rewritten in Dart in 2026. The original is under LGPL-2.1; this version is
-// distributed under the GPL as section 3 of that licence allows.
+// distributed under GPL-3.0-or-later, as section 3 of that licence allows.
 
 import 'dart:math';
 

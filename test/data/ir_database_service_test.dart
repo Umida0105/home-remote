@@ -16,10 +16,10 @@ void main() {
 
   Future<List<String>> search(
     String query, {
-    DeviceCategory? category,
+    DeviceCategory category = DeviceCategory.tv,
   }) async => [
-    for (final brand in await service.searchBrands(query, category: category))
-      brand.name,
+    for (final option in await service.brandOptions(category, query: query))
+      option.brand.name,
   ];
 
   test('loads brands once', () async {
@@ -29,12 +29,13 @@ void main() {
   });
 
   test('every category has brands that support it', () async {
+    final brands = await service.loadBrands();
     for (final category in DeviceCategory.values) {
-      final brands = await service.brandsIn(category);
-      expect(brands, isNotEmpty, reason: category.name);
-      for (final brand in brands) {
-        expect(brand.supports(category), isTrue);
-      }
+      expect(
+        brands.where((brand) => brand.supports(category)),
+        isNotEmpty,
+        reason: category.name,
+      );
     }
   });
 
@@ -54,25 +55,30 @@ void main() {
     }
   });
 
+  const ac = DeviceCategory.ac;
+  const tv = DeviceCategory.tv;
+  const audio = DeviceCategory.audio;
+  const fan = DeviceCategory.fan;
   final queries = {
-    'arclik': 'Arçelik',
-    'ARÇELİK': 'Arçelik',
-    'arcelik': 'Arçelik',
-    'samsng': 'Samsung',
-    'smasung': 'Samsung',
-    'sams': 'Samsung',
-    'vestl': 'Vestel',
-    'philps': 'Philips',
-    'PHİLİPS': 'Philips',
-    'panasonik': 'Panasonic',
-    'mitsubshi': 'Mitsubishi',
-    'harman-kardon': 'Harman Kardon',
-    'sonnenkonig': 'Sonnenkönig',
-    'lg': 'LG',
+    'arclik': (ac, 'Arçelik'),
+    'ARÇELİK': (ac, 'Arçelik'),
+    'arcelik': (ac, 'Arçelik'),
+    'samsng': (tv, 'Samsung'),
+    'smasung': (tv, 'Samsung'),
+    'sams': (tv, 'Samsung'),
+    'vestl': (ac, 'Vestel'),
+    'philps': (tv, 'Philips'),
+    'PHİLİPS': (tv, 'Philips'),
+    'panasonik': (audio, 'Panasonic'),
+    'mitsubshi': (ac, 'Mitsubishi'),
+    'harman-kardon': (audio, 'Harman Kardon'),
+    'sonnenkonig': (fan, 'Sonnenkönig'),
+    'lg': (tv, 'LG'),
   };
-  for (final MapEntry(key: query, value: expected) in queries.entries) {
+  for (final MapEntry(key: query, value: (category, expected))
+      in queries.entries) {
     test('"$query" finds $expected first', () async {
-      expect((await search(query)).first, expected);
+      expect((await search(query, category: category)).first, expected);
     });
   }
 
@@ -80,26 +86,26 @@ void main() {
     expect(await search('sony'), ['Sony']);
   });
 
-  test('brands without codes are found but marked as empty', () async {
-    final brand = (await service.searchBrands('arclik')).first;
-    expect(brand.hasProfiles, isFalse);
-    expect(brand.acProtocols, isEmpty);
-    expect(brand.suggestedAcProtocols, contains(AcProtocol.coolix));
+  test('brands without confirmed codes are offered as suggestions', () async {
+    final option = (await service.brandOptions(ac, query: 'arclik')).first;
+    expect(option.availability, BrandAvailability.suggested);
+    expect(option.brand.profiles, isEmpty);
+    expect(option.brand.acProtocols, isEmpty);
+    expect(option.brand.suggestedAcProtocols, contains(AcProtocol.coolix));
   });
 
   test('brands with an AC protocol are supported AC brands', () async {
     final names = [
-      for (final brand in await service.brandsIn(DeviceCategory.ac)) brand.name,
+      for (final option in await service.brandOptions(ac))
+        if (option.availability == BrandAvailability.available)
+          option.brand.name,
     ];
     expect(names, containsAll(acBrandProtocols.keys));
     expect(names, isNot(contains('Arçelik')));
 
-    final vestel = (await service.searchBrands(
-      'vestl',
-      category: DeviceCategory.ac,
-    )).single;
-    expect(vestel.hasProfiles, isTrue);
-    expect(vestel.acProtocols, [AcProtocol.vestel]);
+    final vestel = (await service.brandOptions(ac, query: 'vestl')).single;
+    expect(vestel.availability, BrandAvailability.available);
+    expect(vestel.brand.acProtocols, [AcProtocol.vestel]);
   });
 
   test('AC brands are not duplicated under another spelling', () async {
@@ -107,13 +113,13 @@ void main() {
     expect(names.map(normalizeForSearch).toSet(), hasLength(names.length));
   });
 
-  test('search can be limited to a category', () async {
-    expect(await search('samsng', category: DeviceCategory.tv), ['Samsung']);
-    expect(await search('samsung', category: DeviceCategory.fan), isEmpty);
+  test('a brand of another category is marked as missing', () async {
+    final option = (await service.brandOptions(fan, query: 'samsung')).single;
+    expect(option.availability, BrandAvailability.missing);
   });
 
-  test('empty query lists all, unrelated query finds nothing', () async {
-    expect(await search(' '), hasLength((await service.loadBrands()).length));
+  test('empty query lists brands, unrelated query finds nothing', () async {
+    expect(await search(' '), isNotEmpty);
     expect(await search('qqqqqq'), isEmpty);
     expect(await search('!?'), isEmpty);
   });

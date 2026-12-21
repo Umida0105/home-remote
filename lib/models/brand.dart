@@ -22,9 +22,6 @@ class Brand {
   /// Unconfirmed air conditioner protocols that the user may try.
   final List<AcProtocol> suggestedAcProtocols;
 
-  /// False for well-known brands that the app has no confirmed codes for yet.
-  bool get hasProfiles => profiles.isNotEmpty || acProtocols.isNotEmpty;
-
   bool supports(DeviceCategory category) =>
       profiles.any((profile) => profile.category == category) ||
       (category == DeviceCategory.ac && acProtocols.isNotEmpty);

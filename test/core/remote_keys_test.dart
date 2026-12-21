@@ -81,6 +81,7 @@ void main() {
     expect(keyLabel(english, 'Fan_high'), 'Fan: High');
     expect(keyLabel(english, 'Sleep_off'), 'Sleep: Off');
     expect(keyLabel(english, 'Vol_up'), 'Volume +');
+    expect(keyLabel(english, 'Fix'), 'Air Direction: Hold');
     expect(keyLabel(english, 'Timer_15min'), '15 min');
     expect(keyLabel(arabic, 'Mute'), 'كتم الصوت');
     expect(keyLabel(arabic, 'Netflix'), 'Netflix');

@@ -9,6 +9,7 @@ import '../services/signal_sender.dart';
 import '../widgets/ac_display.dart';
 import '../widgets/ac_state_ui.dart';
 import '../widgets/remote_button.dart';
+import '../widgets/send_feedback.dart';
 
 class AcRemoteScreen extends StatefulWidget {
   const AcRemoteScreen({
@@ -54,12 +55,15 @@ class _AcRemoteScreenState extends State<AcRemoteScreen> {
 
   void _change(AcState state) {
     setState(() => _state = state);
-    widget.sender.send(
+    sendWithFeedback(
+      context,
       widget.encoder.encode(
         widget.protocol,
         state,
         previous: _lastPoweredState,
       ),
+      sender: widget.sender,
+      haptics: widget.hapticsService,
     );
     if (state.power) _lastPoweredState = state;
     widget.onChanged?.call(state, _lastPoweredState);

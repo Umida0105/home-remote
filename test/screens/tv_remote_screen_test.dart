@@ -52,7 +52,7 @@ void main() {
     const keys = {
       'Güç': 'Power',
       'Sessiz': 'Mute',
-      'OK': 'Ok',
+      'Tamam': 'Ok',
       'Ses +': 'Vol_up',
       'Ses –': 'Vol_dn',
       'Kanal +': 'Ch_next',
@@ -108,7 +108,13 @@ void main() {
     expect(isEnabled(tester, 'Güç'), isTrue);
     expect(isEnabled(tester, 'Ses +'), isTrue);
     for (final label in [
-      'Sessiz', 'OK', 'Yukarı', 'Ses –', 'Kanal +', 'Geri', 'Diğer Tuşlar', //
+      'Sessiz',
+      'Tamam',
+      'Yukarı',
+      'Ses –',
+      'Kanal +',
+      'Geri',
+      'Diğer Tuşlar', //
     ]) {
       expect(isEnabled(tester, label), isFalse, reason: label);
     }
@@ -145,7 +151,7 @@ void main() {
 
   testWidgets('every bundled television remote opens', (tester) async {
     usePhone(tester, textScale: 1.5);
-    final brands = await fileDatabaseService().brandsIn(DeviceCategory.tv);
+    final brands = await fileDatabaseService().loadBrands();
     for (final brand in brands) {
       for (final profile in brand.profilesIn(DeviceCategory.tv)) {
         await pumpScreen(tester, screen(profile));

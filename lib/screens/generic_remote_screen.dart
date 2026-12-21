@@ -6,6 +6,7 @@ import '../services/haptics_service.dart';
 import '../services/signal_sender.dart';
 import '../widgets/device_category_ui.dart';
 import '../widgets/remote_button.dart';
+import '../widgets/send_feedback.dart';
 import '../widgets/signal_grid.dart';
 
 /// Shows every key of a recorded remote, the power keys first.
@@ -44,7 +45,12 @@ class GenericRemoteScreen extends StatelessWidget {
               ...signals.where(SignalGrid.isPower),
               ...signals.where((signal) => !SignalGrid.isPower(signal)),
             ],
-            onPressed: sender.send,
+            onPressed: (signal) => sendWithFeedback(
+              context,
+              signal,
+              sender: sender,
+              haptics: hapticsService,
+            ),
             haptics: hapticsService,
           ),
         ],

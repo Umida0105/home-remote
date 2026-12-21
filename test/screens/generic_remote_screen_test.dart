@@ -57,6 +57,14 @@ void main() {
     expect(labels, ['Aç / Kapat', 'Hız +']);
   });
 
+  testWidgets('tells when the phone cannot send', (tester) async {
+    ir = RecordingIrService(succeeds: false);
+    await pumpScreen(tester, screen(_fan));
+    expect(find.byType(SnackBar), findsNothing);
+    await tapKey(tester, 'Aç / Kapat');
+    expect(find.textContaining('gönderemedi'), findsOneWidget);
+  });
+
   testWidgets('repeated presses are told apart', (tester) async {
     await pumpScreen(tester, screen(_fan));
     await tapKey(tester, 'Hız +');

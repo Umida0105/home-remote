@@ -412,10 +412,6 @@
   "germCleaning": "Germ Cleaning",
   "displayLight": "Screen Light",
   "waterDrain": "Drain Water",
-  "lock": "Lock",
-  "@lock": {
-    "description": "Key that fixes the current setting."
-  },
   "deviceTitle": "{brand} {device}",
   "@deviceTitle": {
     "description": "Title of a remote, such as Samsung TV.",

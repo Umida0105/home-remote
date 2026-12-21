@@ -89,7 +89,7 @@ class DirectionRing extends StatelessWidget {
           SizedBox.square(
             dimension: size * _okSize - 8,
             child: RemoteButton(
-              label: 'OK',
+              label: l10n.ok,
               fontSize: 24,
               haptics: haptics,
               onPressed: onOk,

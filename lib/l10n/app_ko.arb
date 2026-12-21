@@ -294,7 +294,6 @@
   "germCleaning": "살균",
   "displayLight": "화면 조명",
   "waterDrain": "물 빼기",
-  "lock": "고정",
   "deviceTitle": "{brand} {device}",
   "nameAndValue": "{name}: {value}",
   "savedRemotes": "저장한 리모컨",

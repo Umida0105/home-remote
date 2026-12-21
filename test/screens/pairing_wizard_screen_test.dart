@@ -157,6 +157,9 @@ void main() {
     expect(find.textContaining('gönderemedi'), findsNothing);
     await tapKey(tester, _test);
     expect(find.textContaining('gönderemedi'), findsOneWidget);
+    // The next set of codes has not been tried yet.
+    await tapKey(tester, _next);
+    expect(find.textContaining('gönderemedi'), findsNothing);
     await tapKey(tester, _works);
     expect(find.byType(TvRemoteScreen), findsOneWidget);
   });

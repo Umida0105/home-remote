@@ -549,5 +549,5 @@ final _labels = <String, String Function(AppLocalizations)>{
   'ledtoggle': (l) => l.displayLight,
   'pump': (l) => l.waterDrain,
   'star': (l) => l.star,
-  'fix': (l) => l.lock,
+  'fix': (l) => l.nameAndValue(l.airDirection, l.hold),
 };

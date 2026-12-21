@@ -294,7 +294,6 @@
   "germCleaning": "Удаление микробов",
   "displayLight": "Подсветка экрана",
   "waterDrain": "Слить воду",
-  "lock": "Закрепить",
   "deviceTitle": "{device} {brand}",
   "nameAndValue": "{name}: {value}",
   "savedRemotes": "Мои сохранённые пульты",

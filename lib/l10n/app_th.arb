@@ -294,7 +294,6 @@
   "germCleaning": "กำจัดเชื้อโรค",
   "displayLight": "ไฟหน้าจอ",
   "waterDrain": "ระบายน้ำ",
-  "lock": "ล็อก",
   "deviceTitle": "{device} {brand}",
   "nameAndValue": "{name}: {value}",
   "savedRemotes": "รีโมทที่บันทึกไว้",

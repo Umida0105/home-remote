@@ -21,29 +21,12 @@ class IrDatabaseService {
   /// All brands, sorted by name. The asset is read only once.
   Future<List<Brand>> loadBrands() => _brands ??= _load();
 
-  Future<List<Brand>> brandsIn(DeviceCategory category) async => [
-    for (final brand in await loadBrands())
-      if (brand.supports(category)) brand,
-  ];
-
-  /// Finds brands by name, ignoring case, Turkish letters and small typos.
-  ///
-  /// Without a [category] the result can include brands that have no profiles.
-  Future<List<Brand>> searchBrands(
-    String query, {
-    DeviceCategory? category,
-  }) async {
-    final brands = category == null
-        ? await loadBrands()
-        : await brandsIn(category);
-    return _match(query, brands);
-  }
-
   /// Brands to offer for [category], the ones with codes first, then the ones
   /// that can only be tried, then the ones without codes.
   ///
-  /// With an empty [query], popular brands come first in each group. A brand
-  /// that is unusual for [category] is only returned when nothing else matches.
+  /// The search ignores case, Turkish letters and small typos. With an empty
+  /// [query], popular brands come first in each group. A brand that is unusual
+  /// for [category] is only returned when nothing else matches.
   Future<List<BrandOption>> brandOptions(
     DeviceCategory category, {
     String query = '',

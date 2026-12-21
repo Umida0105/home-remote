@@ -1,23 +1,6 @@
-import 'package:flutter/foundation.dart';
+import 'dart:typed_data';
+
 import 'package:flutter/services.dart';
-
-@immutable
-class IrFrequencyRange {
-  const IrFrequencyRange(this.minHz, this.maxHz);
-
-  final int minHz;
-  final int maxHz;
-
-  @override
-  bool operator ==(Object other) =>
-      other is IrFrequencyRange && other.minHz == minHz && other.maxHz == maxHz;
-
-  @override
-  int get hashCode => Object.hash(minHz, maxHz);
-
-  @override
-  String toString() => 'IrFrequencyRange($minHz, $maxHz)';
-}
 
 class IrService {
   const IrService();
@@ -27,22 +10,6 @@ class IrService {
   static const maxPatternMicros = 2000000;
 
   Future<bool> hasIrEmitter() => _invokeBool('hasIrEmitter');
-
-  Future<List<IrFrequencyRange>> getCarrierFrequencies() async {
-    try {
-      final values =
-          await channel.invokeListMethod<int>('getCarrierFrequencies') ??
-          const <int>[];
-      return [
-        for (var i = 0; i + 1 < values.length; i += 2)
-          IrFrequencyRange(values[i], values[i + 1]),
-      ];
-    } on PlatformException {
-      return const [];
-    } on MissingPluginException {
-      return const [];
-    }
-  }
 
   /// Sends [pattern], alternating on/off durations in microseconds.
   Future<bool> transmit(int frequency, List<int> pattern) async {

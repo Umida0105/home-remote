@@ -294,7 +294,6 @@
   "germCleaning": "杀菌",
   "displayLight": "屏幕灯",
   "waterDrain": "排水",
-  "lock": "锁定",
   "deviceTitle": "{brand} {device}",
   "nameAndValue": "{name}：{value}",
   "savedRemotes": "我保存的遥控器",

@@ -294,7 +294,6 @@
   "germCleaning": "إزالة الجراثيم",
   "displayLight": "ضوء الشاشة",
   "waterDrain": "تصريف الماء",
-  "lock": "تثبيت",
   "deviceTitle": "{device} {brand}",
   "nameAndValue": "{name}: {value}",
   "savedRemotes": "أجهزة التحكم المحفوظة",

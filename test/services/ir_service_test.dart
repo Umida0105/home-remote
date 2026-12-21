@@ -30,16 +30,7 @@ void main() {
 
   test('missing platform implementation means no IR', () async {
     expect(await service.hasIrEmitter(), isFalse);
-    expect(await service.getCarrierFrequencies(), isEmpty);
     expect(await service.transmit(38000, [9000, 4500]), isFalse);
-  });
-
-  test('getCarrierFrequencies pairs min and max values', () async {
-    mockChannel((_) => Int32List.fromList([30000, 30000, 36000, 40000]));
-    expect(await service.getCarrierFrequencies(), const [
-      IrFrequencyRange(30000, 30000),
-      IrFrequencyRange(36000, 40000),
-    ]);
   });
 
   test('transmit sends frequency and an Int32List pattern', () async {

@@ -7,6 +7,7 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.StandardMethodCodec
+import kotlin.math.abs
 
 class IrChannel(context: Context, messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
     private val irManager =
@@ -31,7 +32,6 @@ class IrChannel(context: Context, messenger: BinaryMessenger) : MethodChannel.Me
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "hasIrEmitter" -> result.success(hasIrEmitter())
-            "getCarrierFrequencies" -> result.success(getCarrierFrequencies())
             "transmit" -> {
                 val frequency = call.argument<Any>("frequency") as? Int
                 val pattern = call.argument<Any>("pattern") as? IntArray
@@ -45,23 +45,12 @@ class IrChannel(context: Context, messenger: BinaryMessenger) : MethodChannel.Me
 
     private fun hasIrEmitter(): Boolean = irManager?.hasIrEmitter() == true
 
-    private fun getCarrierFrequencies(): IntArray {
-        val manager = irManager?.takeIf { it.hasIrEmitter() } ?: return IntArray(0)
-        return try {
-            manager.carrierFrequencies.orEmpty()
-                .flatMap { listOf(it.minFrequency, it.maxFrequency) }
-                .toIntArray()
-        } catch (e: RuntimeException) {
-            Log.w(TAG, "Could not read carrier frequencies", e)
-            IntArray(0)
-        }
-    }
-
     private fun transmit(frequency: Int, pattern: IntArray): Boolean {
         val manager = irManager?.takeIf { it.hasIrEmitter() } ?: return false
-        if (!isValidPattern(pattern) || !isSupportedFrequency(frequency)) return false
+        if (!isValidPattern(pattern)) return false
+        val carrier = supportedCarrier(manager, frequency) ?: return false
         return try {
-            manager.transmit(frequency, pattern)
+            manager.transmit(carrier, pattern)
             true
         } catch (e: RuntimeException) {
             Log.w(TAG, "IR transmission failed", e)
@@ -74,12 +63,22 @@ class IrChannel(context: Context, messenger: BinaryMessenger) : MethodChannel.Me
             pattern.all { it > 0 } &&
             pattern.sumOf { it.toLong() } <= MAX_PATTERN_MICROS
 
-    // Some devices report no ranges; the system service then has the final say.
-    private fun isSupportedFrequency(frequency: Int): Boolean {
-        if (frequency <= 0) return false
-        val ranges = getCarrierFrequencies()
-        return ranges.isEmpty() ||
-            (ranges.indices step 2).any { frequency in ranges[it]..ranges[it + 1] }
+    // Some phones list single frequencies instead of ranges. Receivers tolerate a
+    // carrier that is a few percent off, so the closest supported one is used.
+    // Some phones list nothing; the system service then has the final say.
+    private fun supportedCarrier(manager: ConsumerIrManager, frequency: Int): Int? {
+        if (frequency <= 0) return null
+        val ranges = try {
+            manager.carrierFrequencies.orEmpty()
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Could not read carrier frequencies", e)
+            return frequency
+        }
+        if (ranges.isEmpty()) return frequency
+        return ranges
+            .map { frequency.coerceIn(it.minFrequency, it.maxFrequency) }
+            .minByOrNull { abs(it - frequency) }
+            ?.takeIf { abs(it - frequency) <= frequency / 10 }
     }
 
     private companion object {

@@ -294,7 +294,6 @@
   "germCleaning": "Basmi Kuman",
   "displayLight": "Lampu Layar",
   "waterDrain": "Buang Air",
-  "lock": "Kunci",
   "deviceTitle": "{device} {brand}",
   "nameAndValue": "{name}: {value}",
   "savedRemotes": "Remote Tersimpan Saya",

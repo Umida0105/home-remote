@@ -10,6 +10,7 @@ import '../services/haptics_service.dart';
 import '../services/signal_sender.dart';
 import '../widgets/direction_ring.dart';
 import '../widgets/remote_button.dart';
+import '../widgets/send_feedback.dart';
 import '../widgets/signal_grid.dart';
 
 class TvRemoteScreen extends StatefulWidget {
@@ -59,14 +60,21 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
   ]);
   var _powerPresses = 0;
 
+  void _sendSignal(IrSignal signal) => sendWithFeedback(
+    context,
+    signal,
+    sender: widget.sender,
+    haptics: widget.hapticsService,
+  );
+
   VoidCallback? _send(RemoteKey key) => switch (_keys[key]) {
     null => null,
-    final signal => () => widget.sender.send(signal),
+    final signal => () => _sendSignal(signal),
   };
 
   void _togglePower() {
     final signals = _keys.power;
-    widget.sender.send(signals[_powerPresses++ % signals.length]);
+    _sendSignal(signals[_powerPresses++ % signals.length]);
   }
 
   void _openOtherKeys() {
@@ -81,7 +89,7 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
             ? [for (final key in RemoteKey.digits) _send(key)]
             : null,
         signals: _otherSignals,
-        onPressed: widget.sender.send,
+        onPressed: _sendSignal,
         haptics: widget.hapticsService,
       ),
     );

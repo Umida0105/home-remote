@@ -294,7 +294,6 @@
   "germCleaning": "除菌",
   "displayLight": "画面ライト",
   "waterDrain": "排水",
-  "lock": "固定",
   "deviceTitle": "{brand} {device}",
   "nameAndValue": "{name}：{value}",
   "savedRemotes": "保存したリモコン",

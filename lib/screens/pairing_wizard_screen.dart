@@ -71,6 +71,7 @@ class _PairingWizardScreenState extends State<PairingWizardScreen> {
     _index = index;
     _presses = 0;
     _lastAcState = null;
+    _sendFailed = false;
   });
 
   /// Saves the remote that worked and opens it.

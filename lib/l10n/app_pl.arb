@@ -294,7 +294,6 @@
   "germCleaning": "Usuwanie zarazków",
   "displayLight": "Podświetlenie ekranu",
   "waterDrain": "Odprowadź wodę",
-  "lock": "Zablokuj",
   "deviceTitle": "{device} {brand}",
   "nameAndValue": "{name}: {value}",
   "savedRemotes": "Moje zapisane piloty",

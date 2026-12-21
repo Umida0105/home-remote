@@ -2,14 +2,16 @@
 
 Telefonun dahili kızılötesi (IR) vericisini kullanan, çevrimdışı ve açık kaynaklı ev kumandası. Flutter ile geliştiriliyor.
 
-**Durum:** Geliştirme aşamasında. Aşağıdaki özellikler çalışır durumda; seçilen kumanda henüz kaydedilmiyor, uygulama her açıldığında marka yeniden seçiliyor.
+**Durum:** Geliştirme aşamasında. Aşağıdaki özellikler çalışır durumda.
 
 ## Özellikler
 
 - Marka arama: yazım hatalarını tolere eder
 - Deneme sihirbazı: markanın kodlarını tek tek deneyip çalışan kumandayı açar
 - Klima, televizyon ve diğer cihazlar için ayrı kumanda ekranları
-- 20 dil: ilk açılışta telefonun dilini kullanır, ana ekrandan değiştirilebilir; Arapça ve Farsça sağdan sola gösterilir
+- Kayıtlı kumandalar: çalışan kumanda telefona kaydedilir, ana ekrandan tek dokunuşla açılır; adı değiştirilebilir ve silinebilir
+- Klimanın son ayarı (derece, mod, fan, hava yönü) hatırlanır
+- 20 dil: ilk açılışta telefonun dilini kullanır, ana ekrandan değiştirilebilir; Arapça ve Farsça sağdan sola gösterilir. Uygulamanın telefondaki adı da telefonun diline göre görünür
 - Açık ve koyu tema, büyük yazı ve ekran okuyucu desteği
 
 ## Kapsam
@@ -38,7 +40,7 @@ flutter test
 flutter run
 ```
 
-Metinler `lib/l10n/` klasöründeki ARB dosyalarındadır; şablon `app_en.arb` dosyasıdır. Yeni bir metin 20 dilin hepsine eklenmelidir, testler eksikleri bildirir. Dart kodu `flutter pub get` ile üretilir ve repoya dahil değildir. Çeviri düzeltmeleri memnuniyetle karşılanır.
+Metinler `lib/l10n/` klasöründeki ARB dosyalarındadır; şablon `app_en.arb` dosyasıdır. Yeni bir metin 20 dilin hepsine eklenmelidir, testler eksikleri bildirir. `appTitle` değişirse `android/app/src/main/res/values*/strings.xml` dosyaları da güncellenmelidir. Dart kodu `flutter pub get` ile üretilir ve repoya dahil değildir. Çeviri düzeltmeleri memnuniyetle karşılanır.
 
 `references/` klasörü repoya dahil değildir. IR verileriyle çalışmak için:
 
@@ -48,6 +50,14 @@ git clone --depth 1 https://github.com/Lucaslhm/Flipper-IRDB.git references/Flip
 git -C references/Flipper-IRDB fetch --depth 1 origin 2319685f2cbf0cd3f809609622cade14d24fb819
 python tools/build_ir_db.py
 ```
+
+## Yayın derlemesi
+
+```sh
+flutter build apk --release --split-per-abi
+```
+
+Her işlemci mimarisi için ayrı bir APK `build/app/outputs/flutter-apk/` klasörüne yazılır. Derleme şimdilik hata ayıklama anahtarıyla imzalanır; dağıtmadan önce kendi imza anahtarınız gerekir.
 
 ## Lisans
 

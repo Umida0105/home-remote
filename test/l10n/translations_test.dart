@@ -56,6 +56,25 @@ void main() {
     });
   }
 
+  test('the launcher shows the name of the app in every language', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(manifest, contains('android:label="@string/app_name"'));
+    for (final language in _languages) {
+      final folder = switch (language) {
+        'en' => 'values',
+        // Android still looks up Indonesian under its old code.
+        'id' => 'values-in',
+        _ => 'values-$language',
+      };
+      final xml = File('android/app/src/main/res/$folder/strings.xml')
+          .readAsStringSync();
+      final name = RegExp('<string name="app_name">(.*)</string>')
+          .firstMatch(xml)![1];
+      expect(name, _messages(language)['appTitle'], reason: language);
+    }
+  });
+
   test('no language is a copy of English', () {
     for (final language in _languages.difference({'en'})) {
       final messages = _messages(language);

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/app_licenses.dart';
 import 'core/app_theme.dart';
 import 'data/ir_database_service.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -10,6 +11,7 @@ import 'services/remote_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerAppLicenses();
   final localeService = LocaleService();
   final remoteStore = RemoteStore();
   // Before the first frame, so that the app never opens in another language or

@@ -71,6 +71,7 @@ added.
 - Air conditioner settings are remembered per saved remote
 - A message and vibration when the phone cannot send a command
 - Light and dark themes, large text and screen reader support
+- A licence screen, opened from the bottom of the home screen
 
 ## Languages
 
@@ -152,7 +153,6 @@ python tools/build_ir_db.py
 
 - Release signing key and an app bundle for Google Play
 - Verification on real phones and appliances
-- In-app screen for licences and credits
 - Key repeat while a key is held down
 - Wider brand coverage from freely licensed sources
 - Native-speaker review of the translations

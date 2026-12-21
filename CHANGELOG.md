@@ -21,6 +21,7 @@ First version prepared for public release. No binaries are published yet.
 - Saved remotes that remember air conditioner settings
 - 20 languages, including right-to-left Arabic and Persian
 - Light and dark themes, large text and screen reader support
+- A licence screen with the licences of the app and of what it contains
 - Contributor documentation and third-party notices
 
 ### Changed

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/app_licenses.dart';
 import '../data/ir_database_service.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../models/device_category.dart';
@@ -139,6 +140,15 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   );
 
+  void _openLicenses() {
+    widget.hapticsService.tap();
+    showLicensePage(
+      context: context,
+      applicationName: AppLocalizations.of(context).appTitle,
+      applicationLegalese: appLegalese,
+    );
+  }
+
   List<Widget> _savedRemotes(List<SavedRemote> remotes) {
     final l10n = AppLocalizations.of(context);
     return [
@@ -201,6 +211,21 @@ class _HomeScreenState extends State<HomeScreen> {
                 itemBuilder: (_, index) => _CategoryCard(
                   category: _categories[index],
                   onTap: () => _openCategory(_categories[index]),
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              sliver: SliverToBoxAdapter(
+                child: Center(
+                  child: TextButton(
+                    onPressed: _openLicenses,
+                    child: Text(
+                      MaterialLocalizations.of(context).viewLicensesButtonLabel,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ),
                 ),
               ),
             ),

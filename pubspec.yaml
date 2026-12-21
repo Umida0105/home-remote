@@ -24,3 +24,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/ir_db.json
+    - assets/licenses/apache-2.0.txt

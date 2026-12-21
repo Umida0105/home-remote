@@ -53,8 +53,9 @@ trademarks of their owners, who do not endorse this project.
 
 ## Libraries in the app
 
-The released app also contains the following. The licence texts of the Flutter and
-Dart components are bundled inside the APK by the Flutter build.
+The released app also contains the following. **View licenses** at the bottom of
+the home screen shows the licence texts: the Flutter build collects those of the
+Dart and Flutter components, and `lib/core/app_licenses.dart` adds the rest.
 
 | Component | License |
 |---|---|
@@ -68,8 +69,9 @@ Dart components are bundled inside the APK by the Flutter build.
 | [Kotlin](https://github.com/JetBrains/kotlin) standard library, [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) and JetBrains annotations | Apache-2.0 |
 | [ReLinker](https://github.com/KeepSafe/ReLinker), Guava `listenablefuture`, [JSpecify](https://github.com/jspecify/jspecify) | Apache-2.0 |
 
-The Apache License 2.0 is available at
-<https://www.apache.org/licenses/LICENSE-2.0>.
+The Apache License 2.0 is included in
+[assets/licenses/apache-2.0.txt](assets/licenses/apache-2.0.txt) and is also
+available at <https://www.apache.org/licenses/LICENSE-2.0>.
 
 ## Documentation
 
